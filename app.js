@@ -222,7 +222,7 @@ function initHomeMap() {
   const G = window.L, touch = matchMedia('(hover: none)').matches;
   // di layar sentuh, geser satu jari dibiarkan untuk menggulir halaman
   const m = homeMap = G.map(el, { scrollWheelZoom:false, dragging:!touch, zoomControl:false, minZoom:2, maxZoom:12, zoomSnap:.25 });
-  G.tileLayer('https://basemaps.cartocdn.com/gl/voyager-gl-style/style.json?key=cb1_5v60_1_e40730bf6e94f5580ecc3e2f', { subdomains:'abcd', maxZoom:19, attribution:'© OpenStreetMap contributors © CARTO' }).addTo(m);
+  G.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png?key=cb1_5v60_1_e40730bf6e94f5580ecc3e2f', { subdomains:'abcd', maxZoom:19, attribution:'© OpenStreetMap contributors © CARTO' }).addTo(m);
   m.fitBounds(INDO);
   G.control.zoom({ position:'bottomleft' }).addTo(m);
   const layer = G.layerGroup().addTo(m);
@@ -395,7 +395,7 @@ function initMap() {
   if (!window.L) { $('#map').innerHTML = `<p class="empty">${t('noMap')}</p>`; return; }
   const G = window.L;
   map = G.map('map', { scrollWheelZoom:false, minZoom:3, maxZoom:12, zoomSnap:.25, maxBounds:[[-25, 80], [20, 156]] });
-  G.tileLayer('https://basemaps.cartocdn.com/gl/voyager-gl-style/style.json?key=cb1_5v60_1_e40730bf6e94f5580ecc3e2f', { subdomains:'abcd', maxZoom:19, attribution:'© OpenStreetMap contributors © CARTO' }).addTo(map);
+  G.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png?key=cb1_5v60_1_e40730bf6e94f5580ecc3e2f', { subdomains:'abcd', maxZoom:19, attribution:'© OpenStreetMap contributors © CARTO' }).addTo(map);
   map.fitBounds(INDO);
   pins = G.layerGroup().addTo(map); markers = {};
   PROJ.forEach(p => {
