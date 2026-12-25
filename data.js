@@ -11,14 +11,15 @@
 
 /* ---------- 1. KONTAK & PENGATURAN UMUM ---------- */
 window.COMED_CONFIG = {
-  email:    "",                 // contoh: "comed@contoh.ac.id"
-  whatsapp: "",                 // hanya angka, contoh: "6281234567890"
+  email:    "comedundip@gmail.com",
+  whatsapp: "6281215292513",    // hanya angka (+62 812-1529-2513)
   joinLink: "",                 // link formulir pendaftaran
   footerImage: "",              // foto laut milik COMED untuk latar footer (opsional)
   secretariat: { en: "COMED Secretariat", id: "Sekretariat COMED" },
+  // \n = pindah baris
   address: {
-    en: "Faculty of Fisheries and Marine Science, Universitas Diponegoro, Tembalang, Semarang",
-    id: "Fakultas Perikanan dan Ilmu Kelautan, Universitas Diponegoro, Tembalang, Semarang"
+    en: "Faculty of Fisheries and Marine Science, Universitas Diponegoro\nJl. Prof. Jacub Rais, Tembalang\nSemarang, Central Java 50275",
+    id: "Fakultas Perikanan dan Ilmu Kelautan, Universitas Diponegoro\nJl. Prof. Jacub Rais, Tembalang\nSemarang, Jawa Tengah 50275"
   },
   tagline: {
     en: "A community at Universitas Diponegoro learning to model the ocean together.",
@@ -29,14 +30,14 @@ window.COMED_CONFIG = {
 /* ---------- 2. MEDIA SOSIAL ----------
    Ubah show:true HANYA untuk akun yang benar-benar dimiliki COMED.        */
 window.COMED_SOCIALS = [
-  { id: "instagram", name: "Instagram", show: true,  handle: { en: "[Instagram account]", id: "[isi akun Instagram]" }, url: "",
-    desc: { en: "Activity documentation and community updates.", id: "Dokumentasi kegiatan dan kabar komunitas." } },
-  { id: "linkedin",  name: "LinkedIn",  show: false, handle: { en: "[LinkedIn page name]", id: "[isi nama halaman LinkedIn]" }, url: "",
-    desc: { en: "Professional network and collaboration.", id: "Jejaring profesional dan kolaborasi." } },
-  { id: "youtube",   name: "YouTube",   show: false, handle: { en: "[channel name]", id: "[isi nama kanal]" }, url: "",
-    desc: { en: "Recorded classes and talks.", id: "Rekaman kelas dan diskusi." } },
-  { id: "facebook",  name: "Facebook",  show: false, handle: { en: "[page name]", id: "[isi nama halaman]" }, url: "",
-    desc: { en: "Announcements and activity archive.", id: "Pengumuman dan arsip kegiatan." } },
+  { id: "instagram", name: "Instagram", show: true, handle: "@comed_undip", url: "https://www.instagram.com/comed_undip/",
+    desc: { en: "Activity photos, modelling training news, infographics and COMED updates.", id: "Dokumentasi kegiatan, info pelatihan pemodelan, infografis, dan kabar terbaru COMED." } },
+  { id: "linkedin",  name: "LinkedIn",  show: true, handle: "COMED Universitas Diponegoro", url: "https://www.linkedin.com/in/comed-universitas-diponegoro-33676b107/",
+    desc: { en: "Professional network, member research, achievements and partnerships.", id: "Jejaring profesional, kegiatan riset anggota, prestasi, dan kemitraan." } },
+  { id: "youtube",   name: "YouTube",   show: true, handle: "@comedundip", url: "https://www.youtube.com/@comedundip",
+    desc: { en: "Profile videos, webinar recordings and ocean modelling tutorials.", id: "Video profil, rekaman webinar, dan tutorial pemodelan laut." } },
+  { id: "facebook",  name: "Facebook",  show: true, handle: "comedundip", url: "https://www.facebook.com/comedundip",
+    desc: { en: "Archive of academic activities, community service and COMED publications.", id: "Arsip dokumentasi kegiatan akademik, pengabdian masyarakat, dan publikasi COMED." } },
   { id: "tiktok",    name: "TikTok",    show: false, handle: { en: "[TikTok account]", id: "[isi akun TikTok]" }, url: "",
     desc: { en: "Short educational videos.", id: "Video edukasi singkat." } },
   { id: "x",         name: "X",         show: false, handle: { en: "[X account]", id: "[isi akun X]" }, url: "",
@@ -48,6 +49,28 @@ window.COMED_ABOUT = {
   definition: {
     en: "COMED (Community of Ocean Modelling) is a community of students and researchers focused on numerical ocean modelling. We learn to build models from the ground up, from processing field data and constructing grids to validating simulation results, then apply them to real cases in Indonesian waters.",
     id: "COMED (Community of Ocean Modelling) adalah komunitas mahasiswa dan peneliti yang berfokus pada pemodelan numerik oseanografi. Kami belajar menyusun model dari awal, mulai dari mengolah data lapangan dan membangun grid hingga memvalidasi hasil simulasi, lalu menerapkannya pada kasus nyata di perairan Indonesia."
+  },
+  // Foto untuk slider "Who we are" (Home). Berganti otomatis; dapat digeser / diklik.
+  // Tambah foto baru: taruh di folder foto/ lalu tambahkan satu baris di bawah.
+  photos: [
+    { src: "foto/who-we-are-1.jpg", alt: { en: "COMED members in group photo at the gazebo", id: "Foto bersama anggota COMED di gazebo" } },
+    { src: "foto/who-we-are-2.jpg", alt: { en: "COMED members in group photo in the studio", id: "Foto bersama anggota COMED di studio" } },
+    { src: "foto/who-we-are-3.jpg", alt: { en: "COMED members showing ocean model results on their laptops", id: "Anggota COMED menunjukkan hasil model laut di laptop" } },
+    { src: "foto/who-we-are-4.jpg", alt: { en: "Participants of a COMED workshop", id: "Peserta workshop COMED" } }
+  ],
+  photo: "",   // (tidak dipakai lagi; digantikan photos)
+  // Profil Pembina, tampil di halaman Our Community di atas "Our history".
+  advisor: {
+    title: { en: "Advisor", id: "Pembina" },
+    name: "Dr. Aris Ismanto, S.Si, M.Si.",
+    photo: "foto/pembina-aris-ismanto.jpg",
+    expertise: [
+      { en: "Physical Oceanography", id: "Oseanografi Fisik" },
+      { en: "Water Management", id: "Pengelolaan Air" },
+      { en: "Mitigation and Rehabilitation Disaster", id: "Mitigasi dan Rehabilitasi Bencana" },
+      { en: "Integrated Coastal Management", id: "Pengelolaan Pesisir Terpadu" },
+      { en: "Ocean Modelling", id: "Pemodelan Laut" }
+    ]
   },
   founded: { en: "[year established]", id: "[isi tahun berdiri]" },
   focus: { en: "Numerical ocean modelling", id: "Pemodelan numerik oseanografi" },
@@ -75,10 +98,60 @@ window.COMED_ABOUT = {
 window.COMED_ORG = {
   chair: { role: { en: "Chairperson", id: "Ketua" }, name: { en: "[chairperson name]", id: "[isi nama ketua]" }, photo: "" },
   vice:  { role: { en: "Vice Chairperson", id: "Wakil Ketua" }, name: { en: "[vice chairperson name]", id: "[isi nama wakil ketua]" }, photo: "" },
-  divisions: [   // tambah atau hapus divisi sesuai kebutuhan
-    { division: { en: "[division 1 name]", id: "[isi nama divisi 1]" }, role: { en: "Head of division", id: "Kepala divisi" }, name: { en: "[name]", id: "[isi nama]" }, photo: "" },
-    { division: { en: "[division 2 name]", id: "[isi nama divisi 2]" }, role: { en: "Head of division", id: "Kepala divisi" }, name: { en: "[name]", id: "[isi nama]" }, photo: "" },
-    { division: { en: "[division 3 name]", id: "[isi nama divisi 3]" }, role: { en: "Head of division", id: "Kepala divisi" }, name: { en: "[name]", id: "[isi nama]" }, photo: "" }
+  // Home "Our Divisions" dan halaman Struktur memakai daftar yang sama.
+  // icon: admin | edu | rnd | biz | comm  (ikon garis di Home dan Struktur)
+  // Nama, tugas, dan ketua divisi dari brief; program kerja dan ketua divisi masih penanda.
+  divisions: [
+    { icon: "admin",
+      name:    { en: "Secretary and Treasurer", id: "Sekretaris dan Bendahara" },
+      summary: { en: "Responsible for the administration and finances of the community.", id: "Bertanggung jawab dalam mengurus administrasi dan keuangan komunitas." },
+      task:    { en: "Responsible for the administration and finances of the community.", id: "Bertanggung jawab dalam mengurus administrasi dan keuangan komunitas." },
+      programs: [
+        { en: "[work programme 1]", id: "[program kerja 1]" },
+        { en: "[work programme 2]", id: "[program kerja 2]" },
+        { en: "[work programme 3]", id: "[program kerja 3]" }
+      ],
+      head:    { en: "[head of division name]", id: "[nama ketua divisi]" }, photo: "" },
+    { icon: "edu",
+      name:    { en: "Education and Training", id: "Pendidikan dan Latihan" },
+      summary: { en: "Responsible for sharing knowledge of oceanographic and related modelling with internal and external parties.", id: "Bertanggung jawab dalam memberikan ilmu pemodelan oseanografi dan terkait kepada pihak internal dan eksternal." },
+      task:    { en: "Responsible for sharing knowledge of oceanographic and related modelling with internal and external parties.", id: "Bertanggung jawab dalam memberikan ilmu pemodelan oseanografi dan terkait kepada pihak internal dan eksternal." },
+      programs: [
+        { en: "[work programme 1]", id: "[program kerja 1]" },
+        { en: "[work programme 2]", id: "[program kerja 2]" },
+        { en: "[work programme 3]", id: "[program kerja 3]" }
+      ],
+      head:    { en: "[head of division name]", id: "[nama ketua divisi]" }, photo: "" },
+    { icon: "rnd",
+      name:    { en: "Research and Development", id: "Penelitian dan Pengembangan" },
+      summary: { en: "Responsible for developing the internal organisation and the community's research.", id: "Bertanggung jawab dalam mengembangkan keorganisasian internal dan penelitian komunitas." },
+      task:    { en: "Responsible for developing the internal organisation and the community's research.", id: "Bertanggung jawab dalam mengembangkan keorganisasian internal dan penelitian komunitas." },
+      programs: [
+        { en: "[work programme 1]", id: "[program kerja 1]" },
+        { en: "[work programme 2]", id: "[program kerja 2]" },
+        { en: "[work programme 3]", id: "[program kerja 3]" }
+      ],
+      head:    { en: "[head of division name]", id: "[nama ketua divisi]" }, photo: "" },
+    { icon: "biz",
+      name:    { en: "Public Relations and Business", id: "Humas dan Bisnis" },
+      summary: { en: "Responsible for acting as the point of contact with external parties and for generating income for the community.", id: "Bertanggung jawab untuk menjadi narahubung antara pihak eksternal dan memegang peran dalam pemasukan keuangan." },
+      task:    { en: "Responsible for acting as the point of contact with external parties and for generating income for the community.", id: "Bertanggung jawab untuk menjadi narahubung antara pihak eksternal dan memegang peran dalam pemasukan keuangan." },
+      programs: [
+        { en: "[work programme 1]", id: "[program kerja 1]" },
+        { en: "[work programme 2]", id: "[program kerja 2]" },
+        { en: "[work programme 3]", id: "[program kerja 3]" }
+      ],
+      head:    { en: "[head of division name]", id: "[nama ketua divisi]" }, photo: "" },
+    { icon: "comm",
+      name:    { en: "Communication and Information", id: "Komunikasi dan Informatif" },
+      summary: { en: "Responsible for managing all social media accounts and sharing information about the community's activities.", id: "Bertanggung jawab untuk mengelola seluruh akun sosial media dan menyebarkan informasi berbagai kegiatan komunitas." },
+      task:    { en: "Responsible for managing all social media accounts and sharing information about the community's activities.", id: "Bertanggung jawab untuk mengelola seluruh akun sosial media dan menyebarkan informasi berbagai kegiatan komunitas." },
+      programs: [
+        { en: "[work programme 1]", id: "[program kerja 1]" },
+        { en: "[work programme 2]", id: "[program kerja 2]" },
+        { en: "[work programme 3]", id: "[program kerja 3]" }
+      ],
+      head:    { en: "[head of division name]", id: "[nama ketua divisi]" }, photo: "" }
   ]
 };
 
@@ -102,9 +175,13 @@ window.COMED_NEWS = [
     title: { en: "...", id: "..." }, summary: { en: "...", id: "..." }, body: { en: "...", id: "..." } }
 ];                                                                            */
 
-/* ---------- 6. LAYANAN ----------
+/* ---------- 6. BIDANG KAJIAN ----------
    Definisi, lingkup, dan tahapan di bawah adalah DRAF umum. Mohon diperiksa
-   dan disesuaikan oleh tim COMED sebelum dipublikasikan.                   */
+   dan disesuaikan oleh tim COMED sebelum dipublikasikan.
+   icon: waves | flask | oil | breakwater | layers | bolt | drop
+   software: daftar software yang tampil di bagian bawah halaman bidang.
+     id harus sama dengan id di COMED_SOFTWARE (bagian 6b). "use" = kegunaannya
+     di bidang itu. Daftar ini USULAN dan perlu dikonfirmasi pemilik situs.   */
 window.COMED_SERVICES = [
   {
     "id": "hydrodynamics",
@@ -114,12 +191,12 @@ window.COMED_SERVICES = [
       "id": "Hidrodinamika"
     },
     "summary": {
-      "en": "Tides, currents and water-mass circulation in coastal waters, bays and straits.",
-      "id": "Pasang surut, arus, dan sirkulasi massa air di perairan pesisir, teluk, dan selat."
+      "en": "Tides, currents, temperature, salinity and water-mass circulation in coastal waters, bays and straits.",
+      "id": "Pasang surut, arus, suhu, salinitas, dan sirkulasi massa air di perairan pesisir, teluk, dan selat."
     },
     "definition": {
-      "en": "Hydrodynamic modelling solves the equations of water motion numerically to describe how water level and currents change in space and time.",
-      "id": "Pemodelan hidrodinamika menyelesaikan persamaan gerak air secara numerik untuk menggambarkan perubahan muka air dan arus terhadap ruang dan waktu."
+      "en": "Hydrodynamic modelling solves the equations of water motion numerically to describe how water level, currents, temperature, salinity and density change in space and time.",
+      "id": "Pemodelan hidrodinamika menyelesaikan persamaan gerak air secara numerik untuk menggambarkan perubahan muka air, arus, suhu, salinitas, dan densitas terhadap ruang dan waktu."
     },
     "scope": [
       {
@@ -129,6 +206,10 @@ window.COMED_SERVICES = [
       {
         "en": "Current patterns and residual circulation",
         "id": "Pola arus dan sirkulasi residu"
+      },
+      {
+        "en": "Temperature, salinity and density modelling",
+        "id": "Pemodelan suhu, salinitas, dan densitas"
       },
       {
         "en": "Influence of river discharge and wind",
@@ -146,8 +227,8 @@ window.COMED_SERVICES = [
           "id": "Pengumpulan data"
         },
         "text": {
-          "en": "Bathymetry, coastline, tides, wind and river discharge.",
-          "id": "Batimetri, garis pantai, pasang surut, angin, dan debit sungai."
+          "en": "Bathymetry, coastline, tides, wind, river discharge, temperature and salinity.",
+          "id": "Batimetri, garis pantai, pasang surut, angin, debit sungai, suhu, dan salinitas."
         }
       },
       {
@@ -178,6 +259,206 @@ window.COMED_SERVICES = [
         "text": {
           "en": "Maps, time series, animations and a written report.",
           "id": "Peta, deret waktu, animasi, dan laporan."
+        }
+      }
+    ],
+    "software": [
+      {
+        "id": "delft3d",
+        "use": {
+          "en": "Simulates tides, currents, temperature, salinity and density in coastal waters.",
+          "id": "Mensimulasikan pasang surut, arus, suhu, salinitas, dan densitas di perairan pesisir."
+        }
+      },
+      {
+        "id": "mike",
+        "use": {
+          "en": "Flow models (MIKE 21 and MIKE 3) for tides and currents in two and three dimensions.",
+          "id": "Model arus (MIKE 21 dan MIKE 3) untuk pasang surut dan arus dua dan tiga dimensi."
+        }
+      }
+    ]
+  },
+  {
+    "id": "quality",
+    "icon": "flask",
+    "name": {
+      "en": "Water Quality",
+      "id": "Kualitas Air"
+    },
+    "summary": {
+      "en": "Transport and change of nutrients, dissolved oxygen, carbon dioxide and other chemical parameters.",
+      "id": "Pengangkutan dan perubahan nutrien, oksigen terlarut, karbon dioksida, dan parameter kimia lain."
+    },
+    "definition": {
+      "en": "Water quality modelling describes how nutrients, dissolved oxygen, carbon dioxide and other chemical parameters are transported and changed by currents and natural processes in coastal waters.",
+      "id": "Pemodelan kualitas air menggambarkan bagaimana nutrien, oksigen terlarut, karbon dioksida, dan parameter kimia lain terbawa serta berubah akibat arus dan proses alami di perairan pesisir."
+    },
+    "scope": [
+      {
+        "en": "Nitrate, dissolved oxygen (DO) and carbon dioxide modelling",
+        "id": "Pemodelan nitrat, oksigen terlarut (DO), dan karbon dioksida"
+      },
+      {
+        "en": "Transport and mixing of dissolved substances by currents",
+        "id": "Pengangkutan dan pencampuran zat terlarut oleh arus"
+      },
+      {
+        "en": "Influence of river inflow, tides and wind",
+        "id": "Pengaruh aliran sungai, pasang surut, dan angin"
+      },
+      {
+        "en": "Comparison of load and management scenarios",
+        "id": "Perbandingan skenario beban dan pengelolaan"
+      }
+    ],
+    "stages": [
+      {
+        "title": {
+          "en": "Data collection",
+          "id": "Pengumpulan data"
+        },
+        "text": {
+          "en": "Water quality observations, river inflow, bathymetry and forcing.",
+          "id": "Data pengamatan kualitas air, aliran sungai, batimetri, dan gaya pembangkit."
+        }
+      },
+      {
+        "title": {
+          "en": "Model setup",
+          "id": "Penyusunan model"
+        },
+        "text": {
+          "en": "Build the flow model and define parameters, sources and process rates.",
+          "id": "Menyusun model arus serta menetapkan parameter, sumber, dan laju proses."
+        }
+      },
+      {
+        "title": {
+          "en": "Calibration and validation",
+          "id": "Kalibrasi dan validasi"
+        },
+        "text": {
+          "en": "Compare results with observed concentrations.",
+          "id": "Membandingkan hasil dengan konsentrasi hasil pengamatan."
+        }
+      },
+      {
+        "title": {
+          "en": "Analysis and reporting",
+          "id": "Analisis dan pelaporan"
+        },
+        "text": {
+          "en": "Maps, time series and scenario comparison.",
+          "id": "Peta, deret waktu, dan perbandingan skenario."
+        }
+      }
+    ],
+    "software": [
+      {
+        "id": "delft3d",
+        "use": {
+          "en": "Its water quality module simulates nutrients, oxygen and other chemical parameters on top of the flow model.",
+          "id": "Modul kualitas airnya mensimulasikan nutrien, oksigen, dan parameter kimia lain di atas model arus."
+        }
+      },
+      {
+        "id": "mike",
+        "use": {
+          "en": "Transport and ecological (ECO Lab) modules for dissolved substances, nutrients and oxygen.",
+          "id": "Modul transpor dan ekologi (ECO Lab) untuk zat terlarut, nutrien, dan oksigen."
+        }
+      }
+    ]
+  },
+  {
+    "id": "pollution",
+    "icon": "oil",
+    "name": {
+      "en": "Marine Pollution",
+      "id": "Pencemaran Laut"
+    },
+    "summary": {
+      "en": "Movement and spreading of pollutants such as microplastics, chemicals and spilled oil.",
+      "id": "Pergerakan dan penyebaran polutan seperti mikroplastik, zat kimia, dan tumpahan minyak."
+    },
+    "definition": {
+      "en": "Marine pollution modelling tracks how pollutants such as microplastics, chemicals and spilled oil move and spread from their sources, carried by currents, waves and wind.",
+      "id": "Pemodelan pencemaran laut melacak bagaimana polutan seperti mikroplastik, zat kimia, dan tumpahan minyak bergerak dan menyebar dari sumbernya akibat arus, gelombang, dan angin."
+    },
+    "scope": [
+      {
+        "en": "Particle tracking of microplastics, chemicals and spilled oil",
+        "id": "Pelacakan partikel mikroplastik, zat kimia, dan tumpahan minyak"
+      },
+      {
+        "en": "Pathways and travel time from pollution sources",
+        "id": "Jalur dan waktu tempuh dari sumber pencemar"
+      },
+      {
+        "en": "Likely accumulation and landfall areas",
+        "id": "Perkiraan daerah akumulasi dan pendaratan di pantai"
+      },
+      {
+        "en": "Effect of currents, waves and wind on spreading",
+        "id": "Pengaruh arus, gelombang, dan angin terhadap penyebaran"
+      }
+    ],
+    "stages": [
+      {
+        "title": {
+          "en": "Data collection",
+          "id": "Pengumpulan data"
+        },
+        "text": {
+          "en": "Sources, currents, waves, wind and pollutant properties.",
+          "id": "Sumber, arus, gelombang, angin, dan sifat polutan."
+        }
+      },
+      {
+        "title": {
+          "en": "Particle release setup",
+          "id": "Penyusunan pelepasan partikel"
+        },
+        "text": {
+          "en": "Define release points, amounts and behaviour.",
+          "id": "Menentukan titik pelepasan, jumlah, dan perilaku partikel."
+        }
+      },
+      {
+        "title": {
+          "en": "Simulation",
+          "id": "Simulasi"
+        },
+        "text": {
+          "en": "Run drift and spreading scenarios.",
+          "id": "Menjalankan skenario hanyutan dan penyebaran."
+        }
+      },
+      {
+        "title": {
+          "en": "Analysis and reporting",
+          "id": "Analisis dan pelaporan"
+        },
+        "text": {
+          "en": "Map trajectories, arrival times and affected areas.",
+          "id": "Memetakan lintasan, waktu tiba, dan area terdampak."
+        }
+      }
+    ],
+    "software": [
+      {
+        "id": "delft3d",
+        "use": {
+          "en": "Its particle tracking module follows microplastics, chemicals and oil from their sources.",
+          "id": "Modul pelacakan partikelnya menelusuri mikroplastik, zat kimia, dan minyak dari sumbernya."
+        }
+      },
+      {
+        "id": "mike",
+        "use": {
+          "en": "Particle tracking and oil spill modules for drift and spreading scenarios.",
+          "id": "Modul pelacakan partikel dan tumpahan minyak untuk skenario hanyutan dan penyebaran."
         }
       }
     ]
@@ -256,6 +537,22 @@ window.COMED_SERVICES = [
           "id": "Merangkum efektivitas dan perbaikan tata letak."
         }
       }
+    ],
+    "software": [
+      {
+        "id": "delft3d",
+        "use": {
+          "en": "Couples flow with a wave module to simulate wave generation and transformation near the coast.",
+          "id": "Menggabungkan arus dengan modul gelombang untuk mensimulasikan pembangkitan dan transformasi gelombang di dekat pantai."
+        }
+      },
+      {
+        "id": "mike",
+        "use": {
+          "en": "Wave modules for transformation and for comparing breakwater and structure layouts.",
+          "id": "Modul gelombang untuk transformasi gelombang dan perbandingan tata letak pemecah gelombang dan struktur."
+        }
+      }
     ]
   },
   {
@@ -330,6 +627,29 @@ window.COMED_SERVICES = [
         "text": {
           "en": "Map erosion, deposition and coastline shifts.",
           "id": "Memetakan erosi, deposisi, dan pergeseran garis pantai."
+        }
+      }
+    ],
+    "software": [
+      {
+        "id": "delft3d",
+        "use": {
+          "en": "Computes sediment transport and bed-level change from currents and waves.",
+          "id": "Menghitung transpor sedimen dan perubahan elevasi dasar akibat arus dan gelombang."
+        }
+      },
+      {
+        "id": "mike",
+        "use": {
+          "en": "Sand and mud transport modules for sedimentation and coastline change.",
+          "id": "Modul transpor pasir dan lumpur untuk sedimentasi dan perubahan garis pantai."
+        }
+      },
+      {
+        "id": "hecras",
+        "use": {
+          "en": "Sediment transport in rivers and estuaries that supply sediment to the coast.",
+          "id": "Transpor sedimen di sungai dan estuari yang memasok sedimen ke pantai."
         }
       }
     ]
@@ -408,6 +728,29 @@ window.COMED_SERVICES = [
           "id": "Menghitung kerapatan daya dan estimasi energi."
         }
       }
+    ],
+    "software": [
+      {
+        "id": "delft3d",
+        "use": {
+          "en": "Provides current fields used to map current speed and power density.",
+          "id": "Menyediakan medan arus untuk memetakan kecepatan arus dan kerapatan daya."
+        }
+      },
+      {
+        "id": "mike",
+        "use": {
+          "en": "Flow models for current speed in straits and channels.",
+          "id": "Model arus untuk kecepatan arus di selat dan alur."
+        }
+      },
+      {
+        "id": "matlab",
+        "use": {
+          "en": "Processes model output and calculates power density and annual energy.",
+          "id": "Mengolah keluaran model serta menghitung kerapatan daya dan energi tahunan."
+        }
+      }
     ]
   },
   {
@@ -484,14 +827,104 @@ window.COMED_SERVICES = [
           "id": "Memetakan kedalaman dan luas per skenario."
         }
       }
+    ],
+    "software": [
+      {
+        "id": "hecras",
+        "use": {
+          "en": "Models flood flow in lower river reaches and estuaries where river and tide meet.",
+          "id": "Memodelkan aliran banjir di hilir sungai dan estuari tempat sungai dan pasang bertemu."
+        }
+      },
+      {
+        "id": "delft3d",
+        "use": {
+          "en": "Simulates tidal water levels and coastal inundation for each scenario.",
+          "id": "Mensimulasikan muka air pasang dan genangan pesisir untuk tiap skenario."
+        }
+      },
+      {
+        "id": "qgis",
+        "use": {
+          "en": "Prepares elevation data and maps inundation depth and extent.",
+          "id": "Menyiapkan data elevasi serta memetakan kedalaman dan luas genangan."
+        }
+      }
     ]
+  }
+];
+
+/* ---------- 6b. SOFTWARE ----------
+   logo: path file logo RESMI dari pemilik situs, mis. "foto/logo-delft3d.png".
+         Jika kosong, kartu hanya menampilkan nama (tanpa logo tiruan).
+   url : situs resmi software.                                                */
+window.COMED_SOFTWARE = [
+  {
+    "id": "delft3d",
+    "name": "Delft3D",
+    "url": "https://oss.deltares.nl/web/delft3d",
+    "logo": "",
+    "desc": {
+      "en": "Modelling suite for flow, waves, sediment, water quality and particle tracking.",
+      "id": "Rangkaian perangkat pemodelan untuk arus, gelombang, sedimen, kualitas air, dan pelacakan partikel."
+    }
+  },
+  {
+    "id": "mike",
+    "name": "MIKE Zero",
+    "url": "https://www.dhigroup.com/technologies/mikepoweredbydhi/mike-21-3",
+    "logo": "",
+    "desc": {
+      "en": "DHI's modelling environment for coastal and marine models such as MIKE 21 and MIKE 3.",
+      "id": "Lingkungan pemodelan DHI untuk model pesisir dan laut seperti MIKE 21 dan MIKE 3."
+    }
+  },
+  {
+    "id": "hecras",
+    "name": "HEC-RAS",
+    "url": "https://www.hec.usace.army.mil/software/hec-ras/",
+    "logo": "",
+    "desc": {
+      "en": "River hydraulics software for flow, flood and sediment analysis.",
+      "id": "Perangkat hidrolika sungai untuk analisis aliran, banjir, dan sedimen."
+    }
+  },
+  {
+    "id": "qgis",
+    "name": "QGIS",
+    "url": "https://qgis.org",
+    "logo": "",
+    "desc": {
+      "en": "Open-source GIS for mapping and spatial data processing.",
+      "id": "SIG sumber terbuka untuk pemetaan dan pengolahan data spasial."
+    }
+  },
+  {
+    "id": "python",
+    "name": "Python",
+    "url": "https://www.python.org",
+    "logo": "",
+    "desc": {
+      "en": "Programming language for data processing, analysis and plotting.",
+      "id": "Bahasa pemrograman untuk pengolahan data, analisis, dan pembuatan grafik."
+    }
+  },
+  {
+    "id": "matlab",
+    "name": "MATLAB",
+    "url": "https://www.mathworks.com/products/matlab.html",
+    "logo": "",
+    "desc": {
+      "en": "Numerical computing environment for analysing and visualising model output.",
+      "id": "Lingkungan komputasi numerik untuk menganalisis dan memvisualisasikan keluaran model."
+    }
   }
 ];
 
 /* ---------- 7. PROYEK ----------
    SEMUA MASIH DATA CONTOH (contoh:true). Ganti dengan proyek asli.
    Label "data contoh" hilang otomatis jika contoh:false.
-   service : id layanan di atas.  status : "ongoing" atau "done".
+   service : id bidang kajian di atas.  status : "ongoing" atau "done".
    lat/lng : lokasi penanda.      bounds : [[selatan,barat],[utara,timur]].  */
 window.COMED_PROJECTS = [
   {
