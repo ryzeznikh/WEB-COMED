@@ -863,7 +863,7 @@ window.COMED_SOFTWARE = [
     "id": "delft3d",
     "name": "Delft3D",
     "url": "https://oss.deltares.nl/web/delft3d",
-    "logo": "foto/Delft3Dlogo.png",
+    "logo": "foto/Deflt3Dlogo.png",
     "desc": {
       "en": "Modelling suite for flow, waves, sediment, water quality and particle tracking.",
       "id": "Rangkaian perangkat pemodelan untuk arus, gelombang, sedimen, kualitas air, dan pelacakan partikel."
