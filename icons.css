@@ -1,0 +1,30 @@
+/* Ikon: Font Awesome Free 6.5.2 (https://fontawesome.com/license/free), disimpan lokal. */
+@font-face{font-family:"FA Solid";src:url("fa-solid-900.woff2") format("woff2");font-weight:900;font-display:block}
+@font-face{font-family:"FA Brands";src:url("fa-brands-400.woff2") format("woff2");font-weight:400;font-display:block}
+.fa-solid,.fa-brands{display:inline-block;font-style:normal;font-variant:normal;line-height:1;text-rendering:auto;-webkit-font-smoothing:antialiased}
+.fa-solid{font-family:"FA Solid";font-weight:900}
+.fa-brands{font-family:"FA Brands";font-weight:400}
+.fa-angle-right::before{content:"\f105"}
+.fa-arrow-left::before{content:"\f060"}
+.fa-arrow-up-right-from-square::before{content:"\f08e"}
+.fa-bars::before{content:"\f0c9"}
+.fa-bolt::before{content:"\f0e7"}
+.fa-check::before{content:"\f00c"}
+.fa-chevron-down::before{content:"\f078"}
+.fa-circle-info::before{content:"\f05a"}
+.fa-droplet::before{content:"\f043"}
+.fa-envelope::before{content:"\f0e0"}
+.fa-expand::before{content:"\f065"}
+.fa-facebook-f::before{content:"\f39e"}
+.fa-house-tsunami::before{content:"\e515"}
+.fa-instagram::before{content:"\f16d"}
+.fa-layer-group::before{content:"\f5fd"}
+.fa-linkedin-in::before{content:"\f0e1"}
+.fa-location-dot::before{content:"\f3c5"}
+.fa-magnifying-glass::before{content:"\f002"}
+.fa-tiktok::before{content:"\e07b"}
+.fa-user::before{content:"\f007"}
+.fa-water::before{content:"\f773"}
+.fa-whatsapp::before{content:"\f232"}
+.fa-x-twitter::before{content:"\e61b"}
+.fa-youtube::before{content:"\f167"}
