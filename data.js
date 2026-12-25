@@ -863,7 +863,7 @@ window.COMED_SOFTWARE = [
     "id": "delft3d",
     "name": "Delft3D",
     "url": "https://oss.deltares.nl/web/delft3d",
-    "logo": "",
+    "logo": "foto/Delft3Dlogo.png",
     "desc": {
       "en": "Modelling suite for flow, waves, sediment, water quality and particle tracking.",
       "id": "Rangkaian perangkat pemodelan untuk arus, gelombang, sedimen, kualitas air, dan pelacakan partikel."
@@ -873,7 +873,7 @@ window.COMED_SOFTWARE = [
     "id": "mike",
     "name": "MIKE Zero",
     "url": "https://www.dhigroup.com/technologies/mikepoweredbydhi/mike-21-3",
-    "logo": "",
+    "logo": "foto/MIKE-Zero.png",
     "desc": {
       "en": "DHI's modelling environment for coastal and marine models such as MIKE 21 and MIKE 3.",
       "id": "Lingkungan pemodelan DHI untuk model pesisir dan laut seperti MIKE 21 dan MIKE 3."
@@ -883,7 +883,7 @@ window.COMED_SOFTWARE = [
     "id": "hecras",
     "name": "HEC-RAS",
     "url": "https://www.hec.usace.army.mil/software/hec-ras/",
-    "logo": "",
+    "logo": "foto/HecRas_Logo.png",
     "desc": {
       "en": "River hydraulics software for flow, flood and sediment analysis.",
       "id": "Perangkat hidrolika sungai untuk analisis aliran, banjir, dan sedimen."
@@ -893,7 +893,7 @@ window.COMED_SOFTWARE = [
     "id": "qgis",
     "name": "QGIS",
     "url": "https://qgis.org",
-    "logo": "",
+    "logo": "foto/qgis-icon_anita02.png",
     "desc": {
       "en": "Open-source GIS for mapping and spatial data processing.",
       "id": "SIG sumber terbuka untuk pemetaan dan pengolahan data spasial."
@@ -903,7 +903,7 @@ window.COMED_SOFTWARE = [
     "id": "python",
     "name": "Python",
     "url": "https://www.python.org",
-    "logo": "",
+    "logo": "foto/python_logo_icon_168886.png",
     "desc": {
       "en": "Programming language for data processing, analysis and plotting.",
       "id": "Bahasa pemrograman untuk pengolahan data, analisis, dan pembuatan grafik."
@@ -913,7 +913,7 @@ window.COMED_SOFTWARE = [
     "id": "matlab",
     "name": "MATLAB",
     "url": "https://www.mathworks.com/products/matlab.html",
-    "logo": "",
+    "logo": "foto/Matlab_Logo.png",
     "desc": {
       "en": "Numerical computing environment for analysing and visualising model output.",
       "id": "Lingkungan komputasi numerik untuk menganalisis dan memvisualisasikan keluaran model."
