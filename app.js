@@ -7,18 +7,18 @@ const CFG = window.COMED_CONFIG || {}, SOC = window.COMED_SOCIALS || [], ABOUT =
 /* ---------- teks antarmuka ---------- */
 const TEXT = {
   en: {
-    home:'Home', about:'About Us', services:'Research Areas', projects:'Our Projects', news:'Information & Media', contact:'Contact',
+    home:'Home', about:'About Us', services:'Our Services', projects:'Our Projects', news:'Information & Media', contact:'Contact',
     community:'Our Community', structure:'Organizational Structure', menu:'Menu', skip:'Skip to content', language:'Language',
     heroLead:'A community of students and researchers who learn, share and work on numerical ocean modelling projects in Indonesian waters.',
-    motto:'Making the ocean simple to understand', discover:'Explore Our Research', more:'Learn more', readMore:'Read more',
-    hAbout:'Who we are', hDivisions:'Our Divisions', pDivisions:'Who does what inside the organisation.', seeStructure:'See the structure', hProjects:'Where we work', hNews:'News and activities',
+    discover:'Discover Our Services', more:'Learn more', readMore:'Read more',
+    hAbout:'Who we are', hServices:'What we work on', hProjects:'Where we work', hNews:'News and activities', hContact:'Get connected',
     pProjects:'Explore study areas on a map of Indonesia, with the tasks and outputs of each project.',
     pNews:'The latest from the COMED community.', pContact:'Follow our work, ask a question, or talk to us about joining and collaborating.',
     servicesLead:'Five areas of study, one shared modelling workflow.',
     whatIs:'What is COMED?', founded:'Established', focus:'Focus', basedAt:'Based at', vision:'Vision', mission:'Mission',
     history:'Our history', logoMeaning:'About our logo', activities:'What we do together', join:'Join COMED',
-    orgLead:'Leadership and divisions of the community.', photo:'Photo', board:'Leadership', divisions:'Divisions', duty:'Responsibilities', programs:'Work programmes', head:'Head of division', teamPhoto:'[COMED activity photo]', viewDetail:'View project', here:n=>n+' projects here', mapHint:'Select a point to see the project.',
-    definition:'Definition', scope:'Scope of work', stages:'How the work proceeds', related:'Related projects', allServices:'All research areas',
+    orgLead:'Leadership and divisions of the community.', photo:'Photo',
+    definition:'Definition', scope:'Scope of work', stages:'How the work proceeds', related:'Related projects', allServices:'All services',
     noRelated:'No projects listed for this area yet.',
     date:'[date]', image:'[news image]', backNews:'All news', noNews:'No news yet.', sampleNews:'These entries are templates. Add real news in data.js.',
     open:'Open profile', send:'Send email', chat:'Start chat', unavailable:'Link not added yet',
@@ -34,18 +34,18 @@ const TEXT = {
     notFound:'Page not found', notFoundText:'The page you asked for does not exist.', toHome:'Back to Home'
   },
   id: {
-    home:'Beranda', about:'Tentang Kami', services:'Bidang Kajian', projects:'Proyek', news:'Informasi & Media', contact:'Kontak',
+    home:'Beranda', about:'Tentang Kami', services:'Layanan', projects:'Proyek', news:'Informasi & Media', contact:'Kontak',
     community:'Komunitas Kami', structure:'Struktur Organisasi', menu:'Menu', skip:'Lewati ke isi', language:'Bahasa',
     heroLead:'Komunitas mahasiswa dan peneliti yang belajar, berbagi, dan mengerjakan proyek pemodelan numerik oseanografi di perairan Indonesia.',
-    motto:'Membuat laut lebih mudah dipahami', discover:'Jelajahi Riset Kami', more:'Selengkapnya', readMore:'Baca selengkapnya',
-    hAbout:'Siapa kami', hDivisions:'Divisi Kami', pDivisions:'Siapa mengerjakan apa di dalam organisasi.', seeStructure:'Lihat struktur', hProjects:'Wilayah kerja kami', hNews:'Berita dan kegiatan',
+    discover:'Lihat Layanan Kami', more:'Selengkapnya', readMore:'Baca selengkapnya',
+    hAbout:'Siapa kami', hServices:'Bidang yang kami kerjakan', hProjects:'Wilayah kerja kami', hNews:'Berita dan kegiatan', hContact:'Mari terhubung',
     pProjects:'Jelajahi wilayah kajian di peta Indonesia, lengkap dengan tugas dan output setiap proyek.',
     pNews:'Kabar terbaru dari komunitas COMED.', pContact:'Ikuti kegiatan kami, ajukan pertanyaan, atau bicarakan keanggotaan dan kolaborasi.',
     servicesLead:'Lima bidang kajian dengan satu alur kerja pemodelan.',
     whatIs:'Apa itu COMED?', founded:'Tahun berdiri', focus:'Fokus', basedAt:'Berbasis di', vision:'Visi', mission:'Misi',
     history:'Sejarah singkat', logoMeaning:'Makna logo', activities:'Kegiatan kami', join:'Gabung COMED',
-    orgLead:'Pengurus dan divisi komunitas.', photo:'Foto', board:'Pengurus', divisions:'Divisi', duty:'Tugas', programs:'Program kerja', head:'Ketua divisi', teamPhoto:'[foto kegiatan COMED]', viewDetail:'Lihat proyek', here:n=>n+' proyek di sini', mapHint:'Pilih titik untuk melihat proyek.',
-    definition:'Pengertian', scope:'Lingkup pekerjaan', stages:'Tahapan pengerjaan', related:'Proyek terkait', allServices:'Semua bidang kajian',
+    orgLead:'Pengurus dan divisi komunitas.', photo:'Foto',
+    definition:'Pengertian', scope:'Lingkup pekerjaan', stages:'Tahapan pengerjaan', related:'Proyek terkait', allServices:'Semua layanan',
     noRelated:'Belum ada proyek pada bidang ini.',
     date:'[tanggal]', image:'[gambar berita]', backNews:'Semua berita', noNews:'Belum ada berita.', sampleNews:'Entri ini masih templat. Tambahkan berita asli di data.js.',
     open:'Buka profil', send:'Kirim email', chat:'Mulai obrolan', unavailable:'Tautan belum diisi',
@@ -91,7 +91,7 @@ const FLAG = {
 const NAV = () => [
   { key:'home', href:'#/', label:t('home') },
   { key:'about', href:'#/about/community', label:t('about'), sub:[['#/about/community', t('community')], ['#/about/structure', t('structure')]] },
-  { key:'research', href:'#/research', label:t('services'), sub:SERV.map(s => ['#/research/' + s.id, L(s.name)]) },
+  { key:'services', href:'#/services', label:t('services'), sub:SERV.map(s => ['#/services/' + s.id, L(s.name)]) },
   { key:'projects', href:'#/projects', label:t('projects') },
   { key:'news', href:'#/news', label:t('news') },
   { key:'contact', href:'#/contact', label:t('contact') }
@@ -184,81 +184,31 @@ function pageHome() {
   <section class="hero">
     <canvas id="mesh" aria-hidden="true"></canvas>
     <div class="wrap hero-in">
-      <p class="motto">“${t('motto')}”</p>
+      <p class="motto">“make a simple think of the ocean”</p>
       <h1>Community of<br>Ocean Modelling</h1>
       <p class="lead">${t('heroLead')}</p>
-      <a class="btn btn-sun" href="#/research">${t('discover')}</a>
+      <a class="btn btn-sun" href="#/services">Discover Our Services</a>
     </div>
   </section>
   <section class="band"><div class="wrap split">
     <div><h2>${t('hAbout')}</h2><p>${x(ABOUT.definition)}</p>${learn('#/about/community')}</div>
-    ${ABOUT.photo ? `<img class="teamphoto" src="${esc(ABOUT.photo)}" alt="" loading="lazy">` : `<div class="teamphoto empty-photo">${fa('fa-solid fa-image')}<span class="ph">${t('teamPhoto')}</span></div>`}
+    <img class="biglogo" src="logo.png" alt="COMED" width="300" height="300">
   </div></section>
-  <section class="band tint"><div class="wrap">
-    <div class="band-head"><div><h2>${t('hDivisions')}</h2><p>${t('pDivisions')}</p></div><a class="btn btn-navy" href="#/about/structure">${t('seeStructure')}</a></div>
-    <ul class="dgrid">${(ORG.divisions || []).map(d => `<li><h3>${x(d.name)}</h3><p>${x(d.summary)}</p></li>`).join('')}</ul>
+  <section class="band tint"><div class="wrap split">
+    <div><h2>${t('hServices')}</h2><p>${t('servicesLead')}</p>${learn('#/services')}</div>
+    <ul class="rows">${SERV.map(s => `<li><a href="#/services/${s.id}">${fa(ICON[s.icon])}<span>${x(s.name)}</span>${fa('fa-solid fa-angle-right')}</a></li>`).join('')}</ul>
+  </div></section>
+  <section class="band navy"><div class="wrap split">
+    <div><h2>${t('hProjects')}</h2><p>${t('pProjects')}</p><a class="btn btn-sun" href="#/projects">${t('more')}</a></div>
+    <ul class="places">${PROJ.slice(0, 6).map(p => `<li><a href="#/projects/${esc(p.id)}">${fa('fa-solid fa-location-dot')}<span>${x(p.region)}<small>${x(p.province)}${p.contoh ? ' · ' + t('sample') : ''}</small></span></a></li>`).join('')}</ul>
   </div></section>
   <section class="band"><div class="wrap">
-    <h2>${t('services')}</h2><p>${t('servicesLead')}</p>
-    <ul class="rgrid">${SERV.map(s => `<li><a href="#/research/${s.id}"><span class="ico">${fa(ICON[s.icon])}</span><h3>${x(s.name)}</h3><p>${x(s.summary)}</p><span class="textlink">${t('more')}</span></a></li>`).join('')}</ul>
-  </div></section>
-  <section class="band navy mapband">
-    <div class="wrap band-head">
-      <div><h2>${t('hProjects')}</h2><p>${t('pProjects')} ${t('mapHint')}</p>${PROJ.some(p => p.contoh) ? `<p class="samplenote">${fa('fa-solid fa-circle-info')} <b>${t('sample')}.</b> ${t('sampleNote')}</p>` : ''}</div>
-      <a class="btn btn-sun" href="#/projects">${t('more')}</a>
-    </div>
-    <div id="homemap" role="region" aria-label="${t('hProjects')}"></div>
-  </section>
-  <section class="band tint"><div class="wrap">
     <div class="band-head"><h2>${t('hNews')}</h2>${learn('#/news')}</div>
     <div class="ngrid">${top.map(newsCard).join('') || `<p>${t('noNews')}</p>`}</div>
+  </div></section>
+  <section class="band tint"><div class="wrap band-head">
+    <div><h2>${t('hContact')}</h2><p>${t('pContact')}</p></div>${learn('#/contact')}
   </div></section>`;
-}
-
-/* ---------- peta ringkas di Home ---------- */
-function initHomeMap() {
-  const el = $('#homemap');
-  if (!window.L) { el.innerHTML = `<p class="empty">${t('noMap')}</p>`; return; }
-  const G = window.L, touch = matchMedia('(hover: none)').matches;
-  // di layar sentuh, geser satu jari dibiarkan untuk menggulir halaman
-  const m = homeMap = G.map(el, { scrollWheelZoom:false, dragging:!touch, zoomControl:false, minZoom:2, maxZoom:12, zoomSnap:.25 });
-  G.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png?key=cb1_5v60_1_e40730bf6e94f5580ecc3e2f', { subdomains:'abcd', maxZoom:19, attribution:'© OpenStreetMap contributors © CARTO' }).addTo(m);
-  m.fitBounds(INDO);
-  G.control.zoom({ position:'bottomleft' }).addTo(m);
-  const layer = G.layerGroup().addTo(m);
-  const link = p => `<a href="#/projects/${esc(p.id)}"><b>${x(p.title)}</b><small>${x(p.region)}${p.contoh ? ' · ' + t('sample') : ''}</small></a>`;
-
-  function draw() {
-    layer.clearLayers();
-    // satukan titik yang jaraknya kurang dari 40 px pada zoom saat ini
-    let groups = PROJ.map(p => ({ items:[p], pt:m.project([p.lat, p.lng]) }));
-    for (let merged = true; merged;) {
-      merged = false;
-      for (let i = 0; i < groups.length && !merged; i++) for (let j = i + 1; j < groups.length; j++) {
-        const a = groups[i], b = groups[j];
-        if (a.pt.distanceTo(b.pt) < 40) {
-          const n = a.items.length, k = b.items.length;
-          a.pt = a.pt.multiplyBy(n).add(b.pt.multiplyBy(k)).divideBy(n + k);
-          a.items = a.items.concat(b.items); groups.splice(j, 1); merged = true; break;
-        }
-      }
-    }
-    groups.forEach(g => {
-      const one = g.items.length === 1, p = g.items[0];
-      const name = one ? L(p.title) : t('here')(g.items.length);
-      const marker = G.marker(m.unproject(g.pt), { title:'', alt:name, icon:G.divIcon({ className:'pinwrap hit',
-        html:one ? '<span class="pin"></span>' : `<span class="cluster">${g.items.length}</span>`, iconSize:[40, 40], iconAnchor:[20, 20] }) }).addTo(layer);
-      if (!touch) marker.bindTooltip(one ? esc(name) : g.items.map(v => esc(L(v.title))).join('<br>'), { direction:'top', offset:[0, -14] });
-      if (one && !touch) marker.on('click', () => { location.hash = '#/projects/' + p.id; });
-      else {
-        marker.bindPopup(`<div class="plist">${one ? '' : `<p>${esc(name)}</p>`}${g.items.map(link).join('')}${one ? `<a class="go" href="#/projects/${esc(p.id)}">${t('viewDetail')}</a>` : ''}</div>`, { maxWidth:260, minWidth:200, maxHeight:210, autoPanPadding:[12, 12], offset:[0, -10] });
-        marker.on('popupopen', () => marker.closeTooltip());
-      }
-    });
-  }
-  m.on('zoomend', draw);
-  m.on('resize', () => { m.fitBounds(INDO); draw(); });
-  draw();
 }
 
 const aboutMenu = () => [['#/about/community', t('community'), 'community'], ['#/about/structure', t('structure'), 'structure']];
@@ -281,26 +231,18 @@ function person(p, extra = '') {
     <figcaption>${extra}<b>${x(p.name)}</b><span>${x(p.role)}</span></figcaption></figure>`;
 }
 function pageStructure() {
-  const divs = ORG.divisions || [];
-  const body = `<h2>${t('board')}</h2><p>${t('orgLead')}</p>
+  const body = `<h2>${t('structure')}</h2><p>${t('orgLead')}</p>
     <div class="org">
       <div class="org-top">${person(ORG.chair || {})}</div>
       <div class="org-top">${person(ORG.vice || {})}</div>
-      <ul class="org-divs">${divs.map(d => `<li>${x(d.name)}</li>`).join('')}</ul>
-    </div>
-    <h3>${t('divisions')}</h3>
-    <div class="dcards">${divs.map(d => `<section class="dcard">
-      <h4>${x(d.name)}</h4>
-      <h5>${t('duty')}</h5><p>${x(d.task)}</p>
-      <h5>${t('programs')}</h5><ul>${(d.programs || []).map(v => `<li>${x(v)}</li>`).join('')}</ul>
-      <div class="dhead">${d.photo ? `<img src="${esc(d.photo)}" alt="">` : `<span class="avatar" role="img" aria-label="${t('photo')}">${fa('fa-solid fa-user')}</span>`}<span><small>${t('head')}</small><b>${x(d.head)}</b></span></div>
-    </section>`).join('')}</div>`;
+      <div class="org-divs">${(ORG.divisions || []).map(d => person(d, `<em>${x(d.division)}</em>`)).join('')}</div>
+    </div>`;
   return head(t('structure'), '', [[t('about')], [t('structure')]]) + sideLayout(t('about'), aboutMenu(), 'structure', body);
 }
 
 function pageServices() {
   return head(t('services'), t('servicesLead'), [[t('services')]]) + `<section class="band"><div class="wrap">
-    <ul class="slist">${SERV.map(s => `<li><span class="ico">${fa(ICON[s.icon])}</span><div><h2>${x(s.name)}</h2><p>${x(s.summary)}</p></div>${learn('#/research/' + s.id)}</li>`).join('')}</ul>
+    <ul class="slist">${SERV.map(s => `<li><span class="ico">${fa(ICON[s.icon])}</span><div><h2>${x(s.name)}</h2><p>${x(s.summary)}</p></div>${learn('#/services/' + s.id)}</li>`).join('')}</ul>
   </div></section>`;
 }
 function pageService(s) {
@@ -310,8 +252,8 @@ function pageService(s) {
     <h3>${t('scope')}</h3><ul class="checks">${s.scope.map(v => `<li>${fa('fa-solid fa-check')}${x(v)}</li>`).join('')}</ul>
     <h3>${t('stages')}</h3><ol class="steps">${s.stages.map(v => `<li><b>${x(v.title)}</b><span>${x(v.text)}</span></li>`).join('')}</ol>
     <h3>${t('related')}</h3>${rel.length ? `<ul class="rows">${rel.map(p => `<li><a href="#/projects/${esc(p.id)}">${fa('fa-solid fa-location-dot')}<span>${x(p.title)}${p.contoh ? ` <em class="tag ex">${t('sample')}</em>` : ''}</span>${fa('fa-solid fa-angle-right')}</a></li>`).join('')}</ul>` : `<p>${t('noRelated')}</p>`}`;
-  return head(x(s.name), x(s.summary), [[t('services'), '#/research'], [x(s.name)]]) +
-    sideLayout(t('services'), SERV.map(v => ['#/research/' + v.id, x(v.name), v.id]), s.id, body);
+  return head(x(s.name), x(s.summary), [[t('services'), '#/services'], [x(s.name)]]) +
+    sideLayout(t('services'), SERV.map(v => ['#/services/' + v.id, x(v.name), v.id]), s.id, body);
 }
 
 function pageNews() {
@@ -341,7 +283,7 @@ const pageMissing = () => head(t('notFound'), t('notFoundText')) + `<section cla
 /* ---------- halaman proyek ---------- */
 const INDO = [[-11.2, 95], [6.2, 141]];
 const filt = { service:'', status:'', q:'' };
-let homeMap = null, map = null, pins, domain, markers = {}, selected = null;
+let map = null, pins, domain, markers = {}, selected = null;
 
 const matches = () => PROJ.filter(p => (!filt.service || p.service === filt.service) && (!filt.status || p.status === filt.status) &&
   (!filt.q || [p.title, p.region, p.province].map(L).join(' ').toLowerCase().includes(filt.q.toLowerCase())));
@@ -381,7 +323,7 @@ function renderDetail(p) {
   $('#panel').innerHTML = `<a class="textlink" href="#/projects">${fa('fa-solid fa-arrow-left')} ${t('back')}</a>
     <div class="tags">${statusTag(p)}${p.contoh ? `<em class="tag ex">${t('sample')}</em>` : ''}</div>
     <h2>${x(p.title)}</h2><p class="loc">${fa('fa-solid fa-location-dot')} ${x(p.region)}, ${x(p.province)}</p>
-    <p><a class="textlink" href="#/research/${s.id}">${x(s.name)}</a></p>
+    <p><a class="textlink" href="#/services/${s.id}">${x(s.name)}</a></p>
     <dl class="meta"><div><dt>${t('year')}</dt><dd>${esc(p.year)}</dd></div><div><dt>${t('grid')}</dt><dd>${x(p.grid)}</dd></div><div><dt>${t('outputs')}</dt><dd>${t('files')((p.outputs || []).length)}</dd></div></dl>
     <h3>${t('summary')}</h3><p>${x(p.summary)}</p>
     <h3>${t('tasks')}</h3><ol class="num">${(p.tasks || []).map(v => `<li>${x(v)}</li>`).join('')}</ol>
@@ -395,7 +337,7 @@ function initMap() {
   if (!window.L) { $('#map').innerHTML = `<p class="empty">${t('noMap')}</p>`; return; }
   const G = window.L;
   map = G.map('map', { scrollWheelZoom:false, minZoom:3, maxZoom:12, zoomSnap:.25, maxBounds:[[-25, 80], [20, 156]] });
-  G.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png?key=cb1_5v60_1_e40730bf6e94f5580ecc3e2f', { subdomains:'abcd', maxZoom:19, attribution:'© OpenStreetMap contributors © CARTO' }).addTo(map);
+  G.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', { subdomains:'abcd', maxZoom:19, attribution:'© OpenStreetMap contributors © CARTO' }).addTo(map);
   map.fitBounds(INDO);
   pins = G.layerGroup().addTo(map); markers = {};
   PROJ.forEach(p => {
@@ -441,7 +383,7 @@ function refilter() {
 
 /* ---------- router ---------- */
 // tautan lama (versi sebelumnya) diarahkan ke halaman baru
-const LEGACY = { tentang:'about/community', fokus:'research', kegiatan:'about/community', kontak:'contact', proyek:'projects', about:'about/community' };
+const LEGACY = { tentang:'about/community', fokus:'services', kegiatan:'about/community', kontak:'contact', proyek:'projects', about:'about/community' };
 let destroyMesh = null, currentView = '', currentHash = '';
 
 function route(opts = {}) {
@@ -451,7 +393,6 @@ function route(opts = {}) {
   let seg = path.split('/').filter(Boolean);
   if (LEGACY[seg[0]] && (seg.length === 1)) { seg = LEGACY[seg[0]].split('/'); }
   else if (seg[0] === 'proyek') seg[0] = 'projects';
-  if (seg[0] === 'services') seg[0] = 'research';
   const [a = 'home', b] = seg;
   currentHash = location.hash;
   closeMenu();
@@ -464,13 +405,12 @@ function route(opts = {}) {
   }
   if (destroyMesh) { destroyMesh(); destroyMesh = null; }
   if (map) { map.remove(); map = null; domain = null; }
-  if (homeMap) { homeMap.remove(); homeMap = null; }
 
   let html, key = a;
   if (a === 'home' && !b) html = pageHome();
   else if (a === 'about' && b === 'community') html = pageCommunity();
   else if (a === 'about' && b === 'structure') html = pageStructure();
-  else if (a === 'research') { const s = SERV.find(v => v.id === b); html = !b ? pageServices() : s ? pageService(s) : pageMissing(); }
+  else if (a === 'services') { const s = SERV.find(v => v.id === b); html = !b ? pageServices() : s ? pageService(s) : pageMissing(); }
   else if (a === 'projects') html = pageProjects();
   else if (a === 'news') { const n = NEWS.find(v => v.id === b); html = !b ? pageNews() : n ? pageArticle(n) : pageMissing(); }
   else if (a === 'contact' && !b) html = pageContact();
@@ -482,7 +422,7 @@ function route(opts = {}) {
   setActive(key, seg.join('/'));
   title();
 
-  if (a === 'home') { destroyMesh = window.ComedMesh($('#mesh')); initHomeMap(); }
+  if (a === 'home') destroyMesh = window.ComedMesh($('#mesh'));
   if (a === 'projects') {
     const k = new URLSearchParams(qs || '').get('k');
     if (!opts.force) Object.assign(filt, { service:SERV.some(s => s.id === k) ? k : '', status:'', q:'' });

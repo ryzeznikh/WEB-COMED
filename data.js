@@ -49,7 +49,6 @@ window.COMED_ABOUT = {
     en: "COMED (Community of Ocean Modelling) is a community of students and researchers focused on numerical ocean modelling. We learn to build models from the ground up, from processing field data and constructing grids to validating simulation results, then apply them to real cases in Indonesian waters.",
     id: "COMED (Community of Ocean Modelling) adalah komunitas mahasiswa dan peneliti yang berfokus pada pemodelan numerik oseanografi. Kami belajar menyusun model dari awal, mulai dari mengolah data lapangan dan membangun grid hingga memvalidasi hasil simulasi, lalu menerapkannya pada kasus nyata di perairan Indonesia."
   },
-  photo: "",   // foto kegiatan untuk "Who we are", contoh: "kegiatan.jpg"
   founded: { en: "[year established]", id: "[isi tahun berdiri]" },
   focus: { en: "Numerical ocean modelling", id: "Pemodelan numerik oseanografi" },
   vision: { en: "[write COMED's vision]", id: "[isi visi COMED]" },
@@ -76,35 +75,10 @@ window.COMED_ABOUT = {
 window.COMED_ORG = {
   chair: { role: { en: "Chairperson", id: "Ketua" }, name: { en: "[chairperson name]", id: "[isi nama ketua]" }, photo: "" },
   vice:  { role: { en: "Vice Chairperson", id: "Wakil Ketua" }, name: { en: "[vice chairperson name]", id: "[isi nama wakil ketua]" }, photo: "" },
-  // Home "Our Divisions" dan halaman Struktur memakai daftar yang sama.
-  divisions: [   // tambah atau hapus divisi sesuai kebutuhan; programs isi 2-3
-    { name:    { en: "[division 1 name]", id: "[nama divisi 1]" },
-      summary: { en: "[one sentence about this division]", id: "[satu kalimat tentang divisi ini]" },
-      task:    { en: "[responsibilities of this division in one or two sentences]", id: "[tugas divisi dalam satu atau dua kalimat]" },
-      programs: [
-      { en: "[work programme 1]", id: "[program kerja 1]" },
-      { en: "[work programme 2]", id: "[program kerja 2]" },
-      { en: "[work programme 3]", id: "[program kerja 3]" }
-      ],
-      head:    { en: "[head of division name]", id: "[nama ketua divisi]" }, photo: "" },
-    { name:    { en: "[division 2 name]", id: "[nama divisi 2]" },
-      summary: { en: "[one sentence about this division]", id: "[satu kalimat tentang divisi ini]" },
-      task:    { en: "[responsibilities of this division in one or two sentences]", id: "[tugas divisi dalam satu atau dua kalimat]" },
-      programs: [
-      { en: "[work programme 1]", id: "[program kerja 1]" },
-      { en: "[work programme 2]", id: "[program kerja 2]" },
-      { en: "[work programme 3]", id: "[program kerja 3]" }
-      ],
-      head:    { en: "[head of division name]", id: "[nama ketua divisi]" }, photo: "" },
-    { name:    { en: "[division 3 name]", id: "[nama divisi 3]" },
-      summary: { en: "[one sentence about this division]", id: "[satu kalimat tentang divisi ini]" },
-      task:    { en: "[responsibilities of this division in one or two sentences]", id: "[tugas divisi dalam satu atau dua kalimat]" },
-      programs: [
-      { en: "[work programme 1]", id: "[program kerja 1]" },
-      { en: "[work programme 2]", id: "[program kerja 2]" },
-      { en: "[work programme 3]", id: "[program kerja 3]" }
-      ],
-      head:    { en: "[head of division name]", id: "[nama ketua divisi]" }, photo: "" }
+  divisions: [   // tambah atau hapus divisi sesuai kebutuhan
+    { division: { en: "[division 1 name]", id: "[isi nama divisi 1]" }, role: { en: "Head of division", id: "Kepala divisi" }, name: { en: "[name]", id: "[isi nama]" }, photo: "" },
+    { division: { en: "[division 2 name]", id: "[isi nama divisi 2]" }, role: { en: "Head of division", id: "Kepala divisi" }, name: { en: "[name]", id: "[isi nama]" }, photo: "" },
+    { division: { en: "[division 3 name]", id: "[isi nama divisi 3]" }, role: { en: "Head of division", id: "Kepala divisi" }, name: { en: "[name]", id: "[isi nama]" }, photo: "" }
   ]
 };
 
@@ -128,7 +102,7 @@ window.COMED_NEWS = [
     title: { en: "...", id: "..." }, summary: { en: "...", id: "..." }, body: { en: "...", id: "..." } }
 ];                                                                            */
 
-/* ---------- 6. BIDANG KAJIAN ----------
+/* ---------- 6. LAYANAN ----------
    Definisi, lingkup, dan tahapan di bawah adalah DRAF umum. Mohon diperiksa
    dan disesuaikan oleh tim COMED sebelum dipublikasikan.                   */
 window.COMED_SERVICES = [
@@ -517,7 +491,7 @@ window.COMED_SERVICES = [
 /* ---------- 7. PROYEK ----------
    SEMUA MASIH DATA CONTOH (contoh:true). Ganti dengan proyek asli.
    Label "data contoh" hilang otomatis jika contoh:false.
-   service : id bidang kajian di atas.  status : "ongoing" atau "done".
+   service : id layanan di atas.  status : "ongoing" atau "done".
    lat/lng : lokasi penanda.      bounds : [[selatan,barat],[utara,timur]].  */
 window.COMED_PROJECTS = [
   {
