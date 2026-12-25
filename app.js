@@ -1,0 +1,491 @@
+(function () {
+'use strict';
+
+const CFG = window.COMED_CONFIG || {}, SOC = window.COMED_SOCIALS || [], ABOUT = window.COMED_ABOUT || {},
+      ORG = window.COMED_ORG || {}, NEWS = window.COMED_NEWS || [], SERV = window.COMED_SERVICES || [], PROJ = window.COMED_PROJECTS || [];
+
+/* ---------- teks antarmuka ---------- */
+const TEXT = {
+  en: {
+    home:'Home', about:'About Us', services:'Our Services', projects:'Our Projects', news:'Information & Media', contact:'Contact',
+    community:'Our Community', structure:'Organizational Structure', menu:'Menu', skip:'Skip to content', language:'Language',
+    heroLead:'A community of students and researchers who learn, share and work on numerical ocean modelling projects in Indonesian waters.',
+    discover:'Discover Our Services', more:'Learn more', readMore:'Read more',
+    hAbout:'Who we are', hServices:'What we work on', hProjects:'Where we work', hNews:'News and activities', hContact:'Get connected',
+    pProjects:'Explore study areas on a map of Indonesia, with the tasks and outputs of each project.',
+    pNews:'The latest from the COMED community.', pContact:'Follow our work, ask a question, or talk to us about joining and collaborating.',
+    servicesLead:'Five areas of study, one shared modelling workflow.',
+    whatIs:'What is COMED?', founded:'Established', focus:'Focus', basedAt:'Based at', vision:'Vision', mission:'Mission',
+    history:'Our history', logoMeaning:'About our logo', activities:'What we do together', join:'Join COMED',
+    orgLead:'Leadership and divisions of the community.', photo:'Photo',
+    definition:'Definition', scope:'Scope of work', stages:'How the work proceeds', related:'Related projects', allServices:'All services',
+    noRelated:'No projects listed for this area yet.',
+    date:'[date]', image:'[news image]', backNews:'All news', noNews:'No news yet.', sampleNews:'These entries are templates. Add real news in data.js.',
+    open:'Open profile', send:'Send email', chat:'Start chat', unavailable:'Link not added yet',
+    emailDesc:'Questions, partnerships and invitations.', waDesc:'A quick conversation with our team.',
+    emailPh:'[COMED email]', waPh:'[COMED WhatsApp number]',
+    talk:'Talk To Us', ctaTitle:'Have a question about the sea?', getTouch:'Get In Touch', rights:'Universitas Diponegoro.',
+    sample:'Sample data', sampleNote:'The projects shown here are sample data, not completed COMED work.',
+    all:'All', search:'Search project or location', anyStatus:'All statuses', ongoing:'Ongoing', done:'Completed',
+    reset:'Show all of Indonesia', list:'Projects', count:n=>n+(n===1?' project':' projects'), empty:'No projects match. Change the search or filters.', clear:'Clear filters',
+    back:'All projects', year:'Year', grid:'Grid resolution', outputs:'Outputs', files:n=>n+(n===1?' file':' files'), summary:'Summary', tasks:'Tasks', software:'Software',
+    legPin:'Project location', legBox:'Model domain and mesh', mapNote:'The yellow lines on the map show the model domain with an illustrative mesh.',
+    noMap:'The map could not load. The project list is still available.', openOut:'Open',
+    notFound:'Page not found', notFoundText:'The page you asked for does not exist.', toHome:'Back to Home'
+  },
+  id: {
+    home:'Beranda', about:'Tentang Kami', services:'Layanan', projects:'Proyek', news:'Informasi & Media', contact:'Kontak',
+    community:'Komunitas Kami', structure:'Struktur Organisasi', menu:'Menu', skip:'Lewati ke isi', language:'Bahasa',
+    heroLead:'Komunitas mahasiswa dan peneliti yang belajar, berbagi, dan mengerjakan proyek pemodelan numerik oseanografi di perairan Indonesia.',
+    discover:'Lihat Layanan Kami', more:'Selengkapnya', readMore:'Baca selengkapnya',
+    hAbout:'Siapa kami', hServices:'Bidang yang kami kerjakan', hProjects:'Wilayah kerja kami', hNews:'Berita dan kegiatan', hContact:'Mari terhubung',
+    pProjects:'Jelajahi wilayah kajian di peta Indonesia, lengkap dengan tugas dan output setiap proyek.',
+    pNews:'Kabar terbaru dari komunitas COMED.', pContact:'Ikuti kegiatan kami, ajukan pertanyaan, atau bicarakan keanggotaan dan kolaborasi.',
+    servicesLead:'Lima bidang kajian dengan satu alur kerja pemodelan.',
+    whatIs:'Apa itu COMED?', founded:'Tahun berdiri', focus:'Fokus', basedAt:'Berbasis di', vision:'Visi', mission:'Misi',
+    history:'Sejarah singkat', logoMeaning:'Makna logo', activities:'Kegiatan kami', join:'Gabung COMED',
+    orgLead:'Pengurus dan divisi komunitas.', photo:'Foto',
+    definition:'Pengertian', scope:'Lingkup pekerjaan', stages:'Tahapan pengerjaan', related:'Proyek terkait', allServices:'Semua layanan',
+    noRelated:'Belum ada proyek pada bidang ini.',
+    date:'[tanggal]', image:'[gambar berita]', backNews:'Semua berita', noNews:'Belum ada berita.', sampleNews:'Entri ini masih templat. Tambahkan berita asli di data.js.',
+    open:'Buka profil', send:'Kirim email', chat:'Mulai obrolan', unavailable:'Tautan belum diisi',
+    emailDesc:'Pertanyaan, kemitraan, dan undangan.', waDesc:'Obrolan singkat dengan tim kami.',
+    emailPh:'[isi email COMED]', waPh:'[isi nomor WhatsApp]',
+    talk:'Hubungi Kami', ctaTitle:'Punya pertanyaan tentang laut?', getTouch:'Kontak Kami', rights:'Universitas Diponegoro.',
+    sample:'Data contoh', sampleNote:'Proyek yang tampil saat ini adalah data contoh, bukan pekerjaan COMED yang sudah dilakukan.',
+    all:'Semua', search:'Cari proyek atau lokasi', anyStatus:'Semua status', ongoing:'Berjalan', done:'Selesai',
+    reset:'Tampilkan seluruh Indonesia', list:'Daftar proyek', count:n=>n+' proyek', empty:'Tidak ada proyek yang cocok. Ubah pencarian atau filter.', clear:'Hapus filter',
+    back:'Semua proyek', year:'Tahun', grid:'Resolusi grid', outputs:'Output', files:n=>n+' berkas', summary:'Ringkasan', tasks:'Tugas', software:'Perangkat lunak',
+    legPin:'Lokasi proyek', legBox:'Domain model dan mesh', mapNote:'Garis kuning pada peta menunjukkan domain model beserta mesh ilustrasinya.',
+    noMap:'Peta gagal dimuat. Daftar proyek tetap bisa dilihat.', openOut:'Buka',
+    notFound:'Halaman tidak ditemukan', notFoundText:'Halaman yang Anda tuju tidak ada.', toHome:'Kembali ke Beranda'
+  }
+};
+
+/* ---------- utilitas ---------- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const store = { get(){ try { return localStorage.getItem('comed-lang'); } catch (e) { return null; } },
+                set(v){ try { localStorage.setItem('comed-lang', v); } catch (e) {} } };
+let lang = store.get() === 'id' ? 'id' : 'en';
+const t = k => TEXT[lang][k];
+const L = v => v == null ? '' : typeof v === 'object' ? (v[lang] || v.en || '') : String(v);
+const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// teks + tandai penanda [..]
+const x = v => esc(L(v)).replace(/\[[^\]]*\]/g, m => `<span class="ph">${m}</span>`);
+const ext = (href, cls, inner, label) => `<a class="${cls}" href="${esc(href)}" target="_blank" rel="noopener"${label ? ` aria-label="${esc(label)}"` : ''}>${inner}</a>`;
+const fa = c => `<i class="${c}" aria-hidden="true"></i>`;
+const ICON = { waves:'fa-solid fa-water', breakwater:'fa-solid fa-house-tsunami', layers:'fa-solid fa-layer-group', bolt:'fa-solid fa-bolt', drop:'fa-solid fa-droplet' };
+const BRAND = { instagram:'fa-brands fa-instagram', linkedin:'fa-brands fa-linkedin-in', youtube:'fa-brands fa-youtube', facebook:'fa-brands fa-facebook-f', tiktok:'fa-brands fa-tiktok', x:'fa-brands fa-x-twitter' };
+const servById = id => SERV.find(s => s.id === id) || { id, name:id, icon:'waves' };
+const waUrl = () => { const n = String(CFG.whatsapp || '').replace(/\D/g, ''); return n ? 'https://wa.me/' + n : ''; };
+const mailUrl = () => CFG.email ? 'mailto:' + CFG.email : '';
+const fmtDate = d => { const v = new Date(d + 'T00:00:00'); return d && !isNaN(v) ? v.toLocaleDateString(lang === 'id' ? 'id-ID' : 'en-GB', { day:'numeric', month:'long', year:'numeric' }) : ''; };
+const news = () => NEWS.slice().sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+
+const FLAG = {
+  en:'<svg class="flag" viewBox="0 0 60 36" aria-hidden="true"><path fill="#012169" d="M0 0h60v36H0z"/><path stroke="#fff" stroke-width="7" d="M0 0l60 36M60 0L0 36"/><path stroke="#c8102e" stroke-width="3" d="M0 0l60 36M60 0L0 36"/><path stroke="#fff" stroke-width="12" d="M30 0v36M0 18h60"/><path stroke="#c8102e" stroke-width="7" d="M30 0v36M0 18h60"/></svg>',
+  id:'<svg class="flag" viewBox="0 0 60 36" aria-hidden="true"><path fill="#fff" d="M0 0h60v36H0z"/><path fill="#e0162b" d="M0 0h60v18H0z"/></svg>'
+};
+
+/* ---------- navigasi ---------- */
+const NAV = () => [
+  { key:'home', href:'#/', label:t('home') },
+  { key:'about', href:'#/about/community', label:t('about'), sub:[['#/about/community', t('community')], ['#/about/structure', t('structure')]] },
+  { key:'services', href:'#/services', label:t('services'), sub:SERV.map(s => ['#/services/' + s.id, L(s.name)]) },
+  { key:'projects', href:'#/projects', label:t('projects') },
+  { key:'news', href:'#/news', label:t('news') },
+  { key:'contact', href:'#/contact', label:t('contact') }
+];
+
+function renderNav() {
+  const chev = fa('fa-solid fa-chevron-down');
+  $('#nav').innerHTML = `
+    <a class="brand" href="#/"><img src="logo.png" alt="" width="46" height="46"><span><b>COMED</b><small>Community of Ocean Modelling</small></span></a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="${t('menu')}">${fa('fa-solid fa-bars')}</button>
+    <nav class="menu" id="menu" aria-label="${t('menu')}">
+      <ul>${NAV().map(n => `<li class="item${n.sub ? ' has-sub' : ''}">
+        <div class="row"><a class="top" data-key="${n.key}" href="${n.href}">${esc(n.label)}</a>${n.sub ? `<button class="toggle" aria-expanded="false" aria-label="${esc(n.label)}">${chev}</button>` : ''}</div>
+        ${n.sub ? `<ul class="drop">${n.sub.map(([h, l]) => `<li><a href="${h}">${esc(l)}</a></li>`).join('')}</ul>` : ''}</li>`).join('')}
+        <li class="item has-sub lang">
+          <button class="toggle langbtn" aria-expanded="false" aria-label="${t('language')}: ${lang.toUpperCase()}">${FLAG[lang]}<span>${lang.toUpperCase()}</span>${chev}</button>
+          <ul class="drop">
+            <li><button data-lang="en" ${lang === 'en' ? 'aria-current="true"' : ''}>${FLAG.en}<span>EN · English</span></button></li>
+            <li><button data-lang="id" ${lang === 'id' ? 'aria-current="true"' : ''}>${FLAG.id}<span>ID · Indonesia</span></button></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>`;
+  $$('#nav .has-sub').forEach(li => {
+    li.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && wide()) openItem(li, true); });
+    li.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && wide()) openItem(li, false); });
+    li.addEventListener('focusout', e => { if (wide() && !li.contains(e.relatedTarget)) openItem(li, false); });
+  });
+}
+const wide = () => matchMedia('(min-width:1121px)').matches;
+function openItem(li, on) {
+  if (on) $$('#nav .has-sub.open').forEach(o => o !== li && openItem(o, false));
+  li.classList.toggle('open', on);
+  const b = $('.toggle', li); if (b) b.setAttribute('aria-expanded', on);
+}
+function closeMenu() {
+  $('#nav').classList.remove('expanded');
+  const b = $('#burger'); if (b) b.setAttribute('aria-expanded', 'false');
+  $$('#nav .has-sub.open').forEach(li => openItem(li, false));
+}
+function setActive(key, path) {
+  $$('#menu a.top').forEach(a => a.classList.toggle('active', a.dataset.key === key));
+  $$('#menu .drop a').forEach(a => a.getAttribute('href') === '#/' + path ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+}
+
+/* ---------- footer ---------- */
+function renderFooter() {
+  const socials = SOC.filter(s => s.show);
+  const row = (icon, text, href) => `<li>${fa(icon)}${href ? ext(href, '', text) : `<span>${text}</span>`}</li>`;
+  const f = $('#footer');
+  if (CFG.footerImage) f.style.setProperty('--foot-img', `url("${encodeURI(CFG.footerImage)}")`);
+  f.innerHTML = `<div class="wrap">
+    <div class="glass cta">
+      <div><h2>${t('ctaTitle')}</h2><p>${x(CFG.tagline)}</p></div>
+      <a class="btn btn-sun" href="${waUrl() || '#/contact'}"${waUrl() ? ' target="_blank" rel="noopener"' : ''}>${t('talk')}</a>
+    </div>
+    <div class="glass touch">
+      <div class="touch-head"><h2>${t('getTouch')}</h2><img src="logo.png" alt="COMED" width="64" height="64"></div>
+      <div class="touch-grid">
+        <div><h3>${x(CFG.secretariat)}</h3><ul>${row('fa-solid fa-location-dot', x(CFG.address))}</ul></div>
+        <ul>${row('fa-solid fa-envelope', CFG.email ? esc(CFG.email) : x(t('emailPh')), mailUrl())}${row('fa-brands fa-whatsapp', CFG.whatsapp ? '+' + esc(String(CFG.whatsapp).replace(/\D/g, '')) : x(t('waPh')), waUrl())}</ul>
+        <div class="socials">${socials.map(s => s.url ? ext(s.url, '', fa(BRAND[s.id]), s.name) : `<span title="${esc(s.name)}: ${t('unavailable')}">${fa(BRAND[s.id])}</span>`).join('')}</div>
+      </div>
+    </div>
+    <p class="copy">© ${new Date().getFullYear()} COMED – Community of Ocean Modelling. ${t('rights')}</p>
+  </div>`;
+  const fab = $('#fab');
+  fab.hidden = !waUrl();
+  if (waUrl()) { fab.href = waUrl(); fab.innerHTML = fa('fa-brands fa-whatsapp') + `<span>${t('talk')}</span>`; }
+}
+
+/* ---------- potongan halaman ---------- */
+const head = (title, lead, crumbs = []) => `<header class="phead"><div class="wrap">
+  <p class="crumbs"><a href="#/">${t('home')}</a>${crumbs.map(([l, h]) => fa('fa-solid fa-angle-right') + (h ? `<a href="${h}">${l}</a>` : `<span>${l}</span>`)).join('')}</p>
+  <h1>${title}</h1>${lead ? `<p class="lead">${lead}</p>` : ''}</div></header>`;
+const sideLayout = (title, items, current, body) => `<div class="wrap side">
+  <aside><h2>${title}</h2><nav aria-label="${title}">${items.map(([h, l, k]) => `<a href="${h}"${k === current ? ' class="on" aria-current="page"' : ''}>${l}</a>`).join('')}</nav></aside>
+  <article>${body}</article></div>`;
+const learn = href => `<a class="btn btn-navy" href="${href}">${t('more')}</a>`;
+const newsCard = n => `<article class="ncard">
+  <div class="nimg">${n.image ? `<img src="${esc(n.image)}" alt="" loading="lazy">` : `<span class="ph">${t('image')}</span>`}</div>
+  <div class="nbody"><time${n.date ? ` datetime="${esc(n.date)}"` : ''}>${fmtDate(n.date) || x(t('date'))}</time>
+    <h3>${x(n.title)}</h3><p>${x(n.summary)}</p>
+    ${n.url ? ext(n.url, 'textlink', t('readMore')) : `<a class="textlink" href="#/news/${esc(n.id)}">${t('readMore')}</a>`}</div></article>`;
+
+/* ---------- halaman ---------- */
+function pageHome() {
+  const top = news().slice(0, 3);
+  return `
+  <section class="hero">
+    <canvas id="mesh" aria-hidden="true"></canvas>
+    <div class="wrap hero-in">
+      <p class="motto">“make a simple think of the ocean”</p>
+      <h1>Community of<br>Ocean Modelling</h1>
+      <p class="lead">${t('heroLead')}</p>
+      <a class="btn btn-sun" href="#/services">Discover Our Services</a>
+    </div>
+  </section>
+  <section class="band"><div class="wrap split">
+    <div><h2>${t('hAbout')}</h2><p>${x(ABOUT.definition)}</p>${learn('#/about/community')}</div>
+    <img class="biglogo" src="logo.png" alt="COMED" width="300" height="300">
+  </div></section>
+  <section class="band tint"><div class="wrap split">
+    <div><h2>${t('hServices')}</h2><p>${t('servicesLead')}</p>${learn('#/services')}</div>
+    <ul class="rows">${SERV.map(s => `<li><a href="#/services/${s.id}">${fa(ICON[s.icon])}<span>${x(s.name)}</span>${fa('fa-solid fa-angle-right')}</a></li>`).join('')}</ul>
+  </div></section>
+  <section class="band navy"><div class="wrap split">
+    <div><h2>${t('hProjects')}</h2><p>${t('pProjects')}</p><a class="btn btn-sun" href="#/projects">${t('more')}</a></div>
+    <ul class="places">${PROJ.slice(0, 6).map(p => `<li><a href="#/projects/${esc(p.id)}">${fa('fa-solid fa-location-dot')}<span>${x(p.region)}<small>${x(p.province)}${p.contoh ? ' · ' + t('sample') : ''}</small></span></a></li>`).join('')}</ul>
+  </div></section>
+  <section class="band"><div class="wrap">
+    <div class="band-head"><h2>${t('hNews')}</h2>${learn('#/news')}</div>
+    <div class="ngrid">${top.map(newsCard).join('') || `<p>${t('noNews')}</p>`}</div>
+  </div></section>
+  <section class="band tint"><div class="wrap band-head">
+    <div><h2>${t('hContact')}</h2><p>${t('pContact')}</p></div>${learn('#/contact')}
+  </div></section>`;
+}
+
+const aboutMenu = () => [['#/about/community', t('community'), 'community'], ['#/about/structure', t('structure'), 'structure']];
+
+function pageCommunity() {
+  const body = `
+    <h2>${t('whatIs')}</h2><p>${x(ABOUT.definition)}</p>
+    <dl class="facts"><div><dt>${t('founded')}</dt><dd>${x(ABOUT.founded)}</dd></div><div><dt>${t('focus')}</dt><dd>${x(ABOUT.focus)}</dd></div><div><dt>${t('basedAt')}</dt><dd>Universitas Diponegoro</dd></div></dl>
+    <h3>${t('vision')}</h3><p class="vision">${x(ABOUT.vision)}</p>
+    <h3>${t('mission')}</h3><ol class="num">${(ABOUT.mission || []).map(m => `<li>${x(m)}</li>`).join('')}</ol>
+    <h3>${t('history')}</h3><p>${x(ABOUT.history)}</p>
+    <h3>${t('logoMeaning')}</h3><div class="logo-note"><img src="logo.png" alt="COMED" width="150" height="150"><p>${x(ABOUT.logo)}</p></div>
+    <h3>${t('activities')}</h3><ul class="defs">${(ABOUT.activities || []).map(a => `<li><b>${x(a.title)}</b><span>${x(a.text)}</span></li>`).join('')}</ul>
+    ${CFG.joinLink ? ext(CFG.joinLink, 'btn btn-sun', t('join')) : `<a class="btn btn-sun" href="#/contact">${t('join')}</a>`}`;
+  return head(t('community'), '', [[t('about')], [t('community')]]) + sideLayout(t('about'), aboutMenu(), 'community', body);
+}
+
+function person(p, extra = '') {
+  return `<figure class="person">${p.photo ? `<img src="${esc(p.photo)}" alt="${esc(L(p.name))}">` : `<div class="avatar">${fa('fa-solid fa-user')}<small>${t('photo')}</small></div>`}
+    <figcaption>${extra}<b>${x(p.name)}</b><span>${x(p.role)}</span></figcaption></figure>`;
+}
+function pageStructure() {
+  const body = `<h2>${t('structure')}</h2><p>${t('orgLead')}</p>
+    <div class="org">
+      <div class="org-top">${person(ORG.chair || {})}</div>
+      <div class="org-top">${person(ORG.vice || {})}</div>
+      <div class="org-divs">${(ORG.divisions || []).map(d => person(d, `<em>${x(d.division)}</em>`)).join('')}</div>
+    </div>`;
+  return head(t('structure'), '', [[t('about')], [t('structure')]]) + sideLayout(t('about'), aboutMenu(), 'structure', body);
+}
+
+function pageServices() {
+  return head(t('services'), t('servicesLead'), [[t('services')]]) + `<section class="band"><div class="wrap">
+    <ul class="slist">${SERV.map(s => `<li><span class="ico">${fa(ICON[s.icon])}</span><div><h2>${x(s.name)}</h2><p>${x(s.summary)}</p></div>${learn('#/services/' + s.id)}</li>`).join('')}</ul>
+  </div></section>`;
+}
+function pageService(s) {
+  const rel = PROJ.filter(p => p.service === s.id);
+  const body = `
+    <h2>${t('definition')}</h2><p>${x(s.definition)}</p>
+    <h3>${t('scope')}</h3><ul class="checks">${s.scope.map(v => `<li>${fa('fa-solid fa-check')}${x(v)}</li>`).join('')}</ul>
+    <h3>${t('stages')}</h3><ol class="steps">${s.stages.map(v => `<li><b>${x(v.title)}</b><span>${x(v.text)}</span></li>`).join('')}</ol>
+    <h3>${t('related')}</h3>${rel.length ? `<ul class="rows">${rel.map(p => `<li><a href="#/projects/${esc(p.id)}">${fa('fa-solid fa-location-dot')}<span>${x(p.title)}${p.contoh ? ` <em class="tag ex">${t('sample')}</em>` : ''}</span>${fa('fa-solid fa-angle-right')}</a></li>`).join('')}</ul>` : `<p>${t('noRelated')}</p>`}`;
+  return head(x(s.name), x(s.summary), [[t('services'), '#/services'], [x(s.name)]]) +
+    sideLayout(t('services'), SERV.map(v => ['#/services/' + v.id, x(v.name), v.id]), s.id, body);
+}
+
+function pageNews() {
+  const list = news();
+  return head(t('news'), t('pNews'), [[t('news')]]) + `<section class="band tint"><div class="wrap">
+    ${list.some(n => String(n.title.en).startsWith('[')) ? `<p class="notice">${t('sampleNews')}</p>` : ''}
+    <div class="ngrid">${list.map(newsCard).join('') || `<p>${t('noNews')}</p>`}</div></div></section>`;
+}
+function pageArticle(n) {
+  return head(x(n.title), fmtDate(n.date) || x(t('date')), [[t('news'), '#/news'], [x(n.title)]]) +
+    `<section class="band"><div class="wrap narrow">${n.image ? `<img class="cover" src="${esc(n.image)}" alt="">` : ''}
+    <p class="article">${x(n.body || n.summary)}</p><a class="btn btn-navy" href="#/news">${t('backNews')}</a></div></section>`;
+}
+
+function pageContact() {
+  const cards = SOC.filter(s => s.show).map(s => ({ cls:s.id, icon:BRAND[s.id], name:s.name, handle:s.handle, desc:s.desc, url:s.url, cta:t('open') }));
+  cards.push({ cls:'mail', icon:'fa-solid fa-envelope', name:'Email', handle:CFG.email || t('emailPh'), desc:t('emailDesc'), url:mailUrl(), cta:t('send') });
+  cards.push({ cls:'whatsapp', icon:'fa-brands fa-whatsapp', name:'WhatsApp', handle:CFG.whatsapp ? '+' + String(CFG.whatsapp).replace(/\D/g, '') : t('waPh'), desc:t('waDesc'), url:waUrl(), cta:t('chat') });
+  return head(t('contact'), t('pContact'), [[t('contact')]]) + `<section class="band tint"><div class="wrap"><ul class="cards">
+    ${cards.map(c => `<li class="ccard"><span class="ico ${c.cls}">${fa(c.icon)}</span><h2>${esc(c.name)}</h2><p class="handle">${x(c.handle)}</p><p>${x(c.desc)}</p>
+      ${c.url ? ext(c.url, 'cardlink', `${c.cta} ${fa('fa-solid fa-arrow-up-right-from-square')}`) : `<span class="cardlink off">${t('unavailable')}</span>`}</li>`).join('')}
+  </ul></div></section>`;
+}
+
+const pageMissing = () => head(t('notFound'), t('notFoundText')) + `<section class="band"><div class="wrap"><a class="btn btn-navy" href="#/">${t('toHome')}</a></div></section>`;
+
+/* ---------- halaman proyek ---------- */
+const INDO = [[-11.2, 95], [6.2, 141]];
+const filt = { service:'', status:'', q:'' };
+let map = null, pins, domain, markers = {}, selected = null;
+
+const matches = () => PROJ.filter(p => (!filt.service || p.service === filt.service) && (!filt.status || p.status === filt.status) &&
+  (!filt.q || [p.title, p.region, p.province].map(L).join(' ').toLowerCase().includes(filt.q.toLowerCase())));
+const statusTag = p => `<em class="tag ${p.status === 'done' ? 'ok' : 'run'}">${t(p.status)}</em>`;
+
+function pageProjects() {
+  return head(t('projects'), t('pProjects'), [[t('projects')]]) + `
+  ${PROJ.some(p => p.contoh) ? `<div class="demo"><div class="wrap">${fa('fa-solid fa-circle-info')}<span>${t('sampleNote')}</span></div></div>` : ''}
+  <section class="pbody"><div class="wrap">
+    <div class="tools">
+      <label class="search">${fa('fa-solid fa-magnifying-glass')}<input id="q" type="search" placeholder="${t('search')}" aria-label="${t('search')}" value="${esc(filt.q)}"></label>
+      <select id="status" aria-label="${t('anyStatus')}"><option value="">${t('anyStatus')}</option>${['ongoing', 'done'].map(v => `<option value="${v}"${filt.status === v ? ' selected' : ''}>${t(v)}</option>`).join('')}</select>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="explorer">
+      <div class="mapcard"><div id="map"></div>
+        <button class="resetview" id="resetview">${fa('fa-solid fa-expand')} ${t('reset')}</button>
+        <div class="legend"><span><i class="d1"></i>${t('legPin')}</span><span><i class="d2"></i>${t('legBox')}</span></div>
+      </div>
+      <aside class="panel" id="panel" aria-live="polite"></aside>
+    </div>
+  </div></section>`;
+}
+function renderChips() {
+  const all = [['', t('all'), PROJ.length]].concat(SERV.map(s => [s.id, L(s.name), PROJ.filter(p => p.service === s.id).length]));
+  $('#chips').innerHTML = all.map(([id, n, c]) => `<button class="chip${filt.service === id ? ' on' : ''}" aria-pressed="${filt.service === id}" data-service="${id}">${esc(n)} <em>${c}</em></button>`).join('');
+}
+function renderList() {
+  const list = matches();
+  $('#panel').innerHTML = `<div class="lhead"><h2>${t('list')}</h2><small>${t('count')(list.length)}</small></div>` +
+    (list.length ? list.map(p => `<a class="pcard" data-id="${esc(p.id)}" href="#/projects/${esc(p.id)}"><span class="ico">${fa(ICON[servById(p.service).icon])}</span>
+      <span><b>${x(p.title)}</b><small>${x(p.region)}, ${x(p.province)}</small><span class="tags">${statusTag(p)}<em class="tag">${esc(p.year)}</em>${p.contoh ? `<em class="tag ex">${t('sample')}</em>` : ''}</span></span></a>`).join('')
+    : `<p class="empty">${t('empty')}</p><button class="btn btn-navy" data-clear>${t('clear')}</button>`);
+}
+function renderDetail(p) {
+  const s = servById(p.service);
+  $('#panel').innerHTML = `<a class="textlink" href="#/projects">${fa('fa-solid fa-arrow-left')} ${t('back')}</a>
+    <div class="tags">${statusTag(p)}${p.contoh ? `<em class="tag ex">${t('sample')}</em>` : ''}</div>
+    <h2>${x(p.title)}</h2><p class="loc">${fa('fa-solid fa-location-dot')} ${x(p.region)}, ${x(p.province)}</p>
+    <p><a class="textlink" href="#/services/${s.id}">${x(s.name)}</a></p>
+    <dl class="meta"><div><dt>${t('year')}</dt><dd>${esc(p.year)}</dd></div><div><dt>${t('grid')}</dt><dd>${x(p.grid)}</dd></div><div><dt>${t('outputs')}</dt><dd>${t('files')((p.outputs || []).length)}</dd></div></dl>
+    <h3>${t('summary')}</h3><p>${x(p.summary)}</p>
+    <h3>${t('tasks')}</h3><ol class="num">${(p.tasks || []).map(v => `<li>${x(v)}</li>`).join('')}</ol>
+    <h3>${t('outputs')}</h3><ul class="outs">${(p.outputs || []).map(o => `<li><em class="tag run">${x(o.type)}</em><span>${x(o.name)}</span>${o.href ? ext(o.href, '', fa('fa-solid fa-arrow-up-right-from-square'), t('openOut')) : ''}</li>`).join('')}</ul>
+    <h3>${t('software')}</h3><div class="tags">${(p.tools || []).map(v => `<em class="tag dark">${esc(v)}</em>`).join('')}</div>
+    <p class="note">${t('mapNote')}</p>`;
+  $('#panel').scrollTop = 0;
+}
+
+function initMap() {
+  if (!window.L) { $('#map').innerHTML = `<p class="empty">${t('noMap')}</p>`; return; }
+  const G = window.L;
+  map = G.map('map', { scrollWheelZoom:false, minZoom:3, maxZoom:12, zoomSnap:.25, maxBounds:[[-25, 80], [20, 156]] });
+  G.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', { subdomains:'abcd', maxZoom:19, attribution:'© OpenStreetMap contributors © CARTO' }).addTo(map);
+  map.fitBounds(INDO);
+  pins = G.layerGroup().addTo(map); markers = {};
+  PROJ.forEach(p => {
+    markers[p.id] = G.marker([p.lat, p.lng], { icon:G.divIcon({ className:'pinwrap', html:'<span class="pin"></span>', iconSize:[20, 20], iconAnchor:[10, 10] }), title:L(p.title), alt:L(p.title) })
+      .bindTooltip(esc(L(p.title)), { direction:'top', offset:[0, -12] })
+      .on('click', () => { location.hash = '#/projects/' + p.id; });
+  });
+}
+function syncPins() {
+  if (!map) return;
+  pins.clearLayers();
+  matches().forEach(p => pins.addLayer(markers[p.id]));
+  if (selected && !pins.hasLayer(markers[selected])) pins.addLayer(markers[selected]);
+  Object.entries(markers).forEach(([id, m]) => { const el = m.getElement(); if (el) el.firstChild.classList.toggle('sel', id === selected); });
+}
+function selectProject(id, animate) {
+  const p = PROJ.find(v => v.id === id);
+  selected = p ? p.id : null;
+  p ? renderDetail(p) : renderList();
+  if (!map) return;
+  if (domain) { map.removeLayer(domain); domain = null; }
+  syncPins();
+  if (!p) { animate ? map.flyToBounds(INDO, { duration:.8 }) : map.fitBounds(INDO); return; }
+  const G = window.L, [[s, w], [n, e]] = p.bounds, nx = 12, ny = 8, lines = [];
+  const lat = j => s + (n - s) * j / ny, lng = i => w + (e - w) * i / nx;
+  for (let i = 0; i <= nx; i++) lines.push([[s, lng(i)], [n, lng(i)]]);
+  for (let j = 0; j <= ny; j++) lines.push([[lat(j), w], [lat(j), e]]);
+  for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) lines.push([[lat(j), lng(i)], [lat(j + 1), lng(i + 1)]]);
+  domain = G.layerGroup([
+    G.polyline(lines, { color:'#e8aa0a', weight:1, opacity:.75, interactive:false }),
+    G.rectangle(p.bounds, { color:'#0a2a5e', weight:2, dashArray:'7 6', fillColor:'#1fa0e0', fillOpacity:.1, interactive:false })
+  ]).addTo(map);
+  const o = { padding:[36, 36], maxZoom:9 };
+  animate ? map.flyToBounds(p.bounds, { ...o, duration:.9 }) : map.fitBounds(p.bounds, o);
+}
+function refilter() {
+  renderChips();
+  const keep = selected && matches().some(p => p.id === selected);
+  if (selected && !keep) { selected = null; history.replaceState(null, '', '#/projects'); currentHash = location.hash; selectProject(null, true); return; }
+  if (!selected) renderList();
+  syncPins();
+}
+
+/* ---------- router ---------- */
+// tautan lama (versi sebelumnya) diarahkan ke halaman baru
+const LEGACY = { tentang:'about/community', fokus:'services', kegiatan:'about/community', kontak:'contact', proyek:'projects', about:'about/community' };
+let destroyMesh = null, currentView = '', currentHash = '';
+
+function route(opts = {}) {
+  let raw = location.hash.replace(/^#\/?/, '');
+  if (raw === 'main') return;
+  let [path, qs] = raw.split('?');
+  let seg = path.split('/').filter(Boolean);
+  if (LEGACY[seg[0]] && (seg.length === 1)) { seg = LEGACY[seg[0]].split('/'); }
+  else if (seg[0] === 'proyek') seg[0] = 'projects';
+  const [a = 'home', b] = seg;
+  currentHash = location.hash;
+  closeMenu();
+
+  // di dalam halaman proyek, cukup perbarui panel & peta
+  if (a === 'projects' && currentView === 'projects' && !opts.force) {
+    selectProject(b, true); title();
+    if (!wide()) $('#panel').scrollIntoView({ block:'start' });
+    return;
+  }
+  if (destroyMesh) { destroyMesh(); destroyMesh = null; }
+  if (map) { map.remove(); map = null; domain = null; }
+
+  let html, key = a;
+  if (a === 'home' && !b) html = pageHome();
+  else if (a === 'about' && b === 'community') html = pageCommunity();
+  else if (a === 'about' && b === 'structure') html = pageStructure();
+  else if (a === 'services') { const s = SERV.find(v => v.id === b); html = !b ? pageServices() : s ? pageService(s) : pageMissing(); }
+  else if (a === 'projects') html = pageProjects();
+  else if (a === 'news') { const n = NEWS.find(v => v.id === b); html = !b ? pageNews() : n ? pageArticle(n) : pageMissing(); }
+  else if (a === 'contact' && !b) html = pageContact();
+  else { html = pageMissing(); key = ''; }
+
+  currentView = a;
+  document.body.dataset.view = a;
+  $('#main').innerHTML = html;
+  setActive(key, seg.join('/'));
+  title();
+
+  if (a === 'home') destroyMesh = window.ComedMesh($('#mesh'));
+  if (a === 'projects') {
+    const k = new URLSearchParams(qs || '').get('k');
+    if (!opts.force) Object.assign(filt, { service:SERV.some(s => s.id === k) ? k : '', status:'', q:'' });
+    selected = null;
+    renderChips(); initMap(); selectProject(b, false);
+  }
+  if (!opts.keepScroll) { window.scrollTo(0, 0); if (opts.focus) $('#main').focus({ preventScroll:true }); }
+}
+function title() {
+  const h = $('#main h1');
+  document.title = document.body.dataset.view === 'home' || !h ? 'COMED – Community of Ocean Modelling' : h.textContent + ' | COMED';
+}
+
+function setLang(v) {
+  if (v === lang) return closeMenu();
+  lang = v; store.set(v);
+  document.documentElement.lang = v;
+  renderNav(); renderFooter(); $('#skip').textContent = t('skip');
+  route({ force:true, keepScroll:true });
+}
+
+/* ---------- interaksi ---------- */
+let pointer = 'mouse';
+document.addEventListener('pointerdown', e => { pointer = e.pointerType; });
+document.addEventListener('click', e => {
+  const el = e.target.closest('a,button');
+  if (e.target.closest('#skip')) { e.preventDefault(); $('#main').focus(); return; }
+  if (!e.target.closest('#nav')) closeMenu();
+  if (!el) return;
+  if (el.id === 'burger') { const on = !$('#nav').classList.contains('expanded'); $('#nav').classList.toggle('expanded', on); el.setAttribute('aria-expanded', on); return; }
+  if (el.dataset.lang) return setLang(el.dataset.lang);
+  if (el.classList.contains('toggle')) {
+    const li = el.closest('.has-sub');
+    // dengan mouse di layar lebar, hover sudah membuka; klik tidak boleh langsung menutup
+    openItem(li, wide() && pointer === 'mouse' && e.detail ? true : !li.classList.contains('open'));
+    return;
+  }
+  // layar sentuh lebar: sentuhan pertama membuka dropdown, sentuhan kedua membuka halaman
+  if (el.classList.contains('top') && wide() && pointer !== 'mouse' && e.detail) {
+    const li = el.closest('.has-sub');
+    if (li && !li.classList.contains('open')) { e.preventDefault(); openItem(li, true); return; }
+  }
+  if (el.matches('#menu a') && el.getAttribute('href') === location.hash) closeMenu();
+  if (el.dataset.service !== undefined) { filt.service = el.dataset.service; refilter(); }
+  if (el.hasAttribute('data-clear')) { Object.assign(filt, { service:'', status:'', q:'' }); $('#q').value = ''; $('#status').value = ''; refilter(); }
+  if (el.id === 'resetview') { if (selected) location.hash = '#/projects'; else if (map) map.flyToBounds(INDO, { duration:.8 }); }
+});
+document.addEventListener('input', e => {
+  if (e.target.id === 'q') { filt.q = e.target.value; refilter(); }
+  if (e.target.id === 'status') { filt.status = e.target.value; refilter(); }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+document.addEventListener('mouseover', e => {
+  const c = e.target.closest('.pcard');
+  if (c && map && markers[c.dataset.id] && !c.contains(e.relatedTarget)) markers[c.dataset.id].openTooltip();
+});
+document.addEventListener('mouseout', e => {
+  const c = e.target.closest('.pcard');
+  if (c && map && markers[c.dataset.id] && !c.contains(e.relatedTarget)) markers[c.dataset.id].closeTooltip();
+});
+addEventListener('hashchange', () => { if (location.hash !== currentHash) route({ focus:true }); });
+
+document.documentElement.lang = lang;
+$('#skip').textContent = t('skip');
+renderNav(); renderFooter(); route();
+})();
